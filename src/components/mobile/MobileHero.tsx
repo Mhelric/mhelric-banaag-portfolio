@@ -62,17 +62,18 @@ export function MobileHero({ onExploreProjects }: MobileHeroProps) {
         <img
           src="/mhelric-profile.webp"
           alt="Mhelric Banaag portrait"
-          width={1215}
-          height={1773}
+          width={800}
+          height={1167}
           decoding="async"
           fetchPriority="high"
           className="relative z-10 hidden h-full max-h-[37svh] w-auto object-contain object-bottom dark:block"
         />
         <img
           src="/mhelric-profile-light.webp"
+          loading="lazy"
           alt="Mhelric Banaag portrait"
-          width={1215}
-          height={1773}
+          width={800}
+          height={1167}
           decoding="async"
           className="relative z-10 block h-full max-h-[37svh] w-auto object-contain object-bottom dark:hidden"
         />

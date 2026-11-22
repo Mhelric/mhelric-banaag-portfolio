@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useState, useRef } from 'react'
+import { useDialogFocus } from '../../hooks/useDialogFocus'
 import { ARTWORKS } from '../../data/artworks'
 import { MobileBottomSheet } from './MobileBottomSheet'
 
@@ -24,6 +25,9 @@ export function MobileArt() {
   const [isCommissionsOpen, setIsCommissionsOpen] = useState(false)
 
   const activeArtwork = lightboxIdx !== null ? ARTWORKS[lightboxIdx] : null
+
+  const dialogRef0 = useRef<HTMLDivElement | null>(null)
+  useDialogFocus(dialogRef0, Boolean(activeArtwork && lightboxIdx !== null))
 
   return (
     <section
@@ -112,6 +116,7 @@ export function MobileArt() {
       {/* Full-Screen Touch Lightbox */}
       {activeArtwork && lightboxIdx !== null && (
         <div
+          ref={dialogRef0}
           role="dialog"
           aria-modal="true"
           aria-label={activeArtwork.title}

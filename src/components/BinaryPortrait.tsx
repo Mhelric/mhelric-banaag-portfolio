@@ -10,8 +10,8 @@ export function BinaryPortrait() {
       <img
         src="/mhelric-profile.webp"
         alt="Mhelric Banaag portrait"
-        width={1215}
-        height={1773}
+        width={800}
+        height={1167}
         decoding="async"
         fetchPriority="high"
         className="relative z-10 hidden aspect-[1215/1773] h-auto w-auto max-w-[230px] max-h-[34svh] object-contain sm:max-w-[290px] sm:max-h-[40svh] lg:max-w-[400px] lg:max-h-[calc(100svh-12rem)] xl:max-w-[440px] xl:max-h-[min(calc(100svh-11.5rem),640px)] dark:block"
@@ -19,9 +19,10 @@ export function BinaryPortrait() {
 
       <img
         src="/mhelric-profile-light.webp"
+        loading="lazy"
         alt="Mhelric Banaag portrait"
-        width={1215}
-        height={1773}
+        width={800}
+        height={1167}
         decoding="async"
         className="relative z-10 block aspect-[1215/1773] h-auto w-auto max-w-[230px] max-h-[34svh] object-contain sm:max-w-[290px] sm:max-h-[40svh] lg:max-w-[400px] lg:max-h-[calc(100svh-12rem)] xl:max-w-[440px] xl:max-h-[min(calc(100svh-11.5rem),640px)] dark:hidden"
       />

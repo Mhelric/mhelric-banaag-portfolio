@@ -1,4 +1,5 @@
-import { useEffect, type ReactNode } from 'react'
+import { useEffect, type ReactNode, useRef } from 'react'
+import { useDialogFocus } from '../../hooks/useDialogFocus'
 
 interface MobileBottomSheetProps {
   open: boolean
@@ -24,10 +25,14 @@ export function MobileBottomSheet({
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [open, onClose])
 
+  const dialogRef0 = useRef<HTMLDivElement | null>(null)
+  useDialogFocus(dialogRef0, open)
+
   if (!open) return null
 
   return (
     <div
+      ref={dialogRef0}
       role="dialog"
       aria-modal="true"
       aria-label={title}

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useDialogFocus } from '../hooks/useDialogFocus'
 import { ARTWORKS } from '../data/artworks'
 
 const MERU_ART_STUDIO_URL = 'https://meru-art-studio.vercel.app/'
@@ -90,6 +91,11 @@ export function ArtGallery() {
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [activeIndex, totalArtworks])
+
+  const dialogRef0 = useRef<HTMLDivElement | null>(null)
+  useDialogFocus(dialogRef0, Boolean(activeArtwork && activeIndex !== null))
+  const dialogRef1 = useRef<HTMLDivElement | null>(null)
+  useDialogFocus(dialogRef1, isCommissionModalOpen)
 
   return (
     <section
@@ -255,6 +261,7 @@ export function ArtGallery() {
       {/* Modal 1: Fixed-Bounds Full-Screen Lightbox */}
       {activeArtwork && activeIndex !== null && (
         <div
+          ref={dialogRef0}
           role="dialog"
           aria-modal="true"
           aria-labelledby="lightbox-title"
@@ -384,6 +391,7 @@ export function ArtGallery() {
       {/* Modal 2: Commission Details & Pricing Modal */}
       {isCommissionModalOpen && (
         <div
+          ref={dialogRef1}
           role="dialog"
           aria-modal="true"
           aria-labelledby="commission-modal-title"

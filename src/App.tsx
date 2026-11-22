@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { ArtGallery } from './components/ArtGallery'
 import { Contact } from './components/Contact'
 import { CustomCursor } from './components/CustomCursor'
@@ -9,15 +10,32 @@ import { Navbar } from './components/Navbar'
 import { Projects } from './components/Projects'
 import { Reveal } from './components/Reveal'
 import { Skills } from './components/Skills'
+import { CaseStudyPage } from './components/CaseStudyPage'
 import { useIsMobile } from './hooks/useIsMobile'
+import { useRoute } from './hooks/useRoute'
 
 function App() {
   const isMobile = useIsMobile()
+  const path = useRoute()
+  const caseStudyMatch = path.match(/^\/work\/([^/]+)\/?$/)
+  // Only show the splash on the very first load of the home page, not on shared case-study links.
+  const [showSplash] = useState(() => !caseStudyMatch)
+
+  if (caseStudyMatch) {
+    return (
+      <div className="relative min-h-screen">
+        {!isMobile && <CustomCursor />}
+        <div className="relative z-10">
+          <CaseStudyPage projectId={decodeURIComponent(caseStudyMatch[1])} />
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className="relative min-h-screen">
       {!isMobile && <CustomCursor />}
-      <IntroSplash />
+      {showSplash && <IntroSplash />}
       {isMobile ? (
         <div className="relative z-10">
           <MobileLayout />

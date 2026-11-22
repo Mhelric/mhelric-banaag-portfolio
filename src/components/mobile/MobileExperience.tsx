@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useState, useRef } from 'react'
+import { useDialogFocus } from '../../hooks/useDialogFocus'
 import { CERTIFICATIONS, type Certification } from '../../data/certifications'
 import { GitHubActivity } from '../GitHubActivity'
 import { MobileBottomSheet } from './MobileBottomSheet'
@@ -11,6 +12,9 @@ export function MobileExperience() {
   const [activeTab, setActiveTab] = useState<ExpTab>('career')
   const [selectedCareer, setSelectedCareer] = useState<ExperienceItem | null>(null)
   const [selectedCert, setSelectedCert] = useState<Certification | null>(null)
+
+  const dialogRef0 = useRef<HTMLDivElement | null>(null)
+  useDialogFocus(dialogRef0, selectedCert !== null)
 
   return (
     <section
@@ -205,6 +209,7 @@ export function MobileExperience() {
       {/* Full-Screen Certificate Lightbox */}
       {selectedCert && (
         <div
+          ref={dialogRef0}
           role="dialog"
           aria-modal="true"
           aria-label={selectedCert.title}

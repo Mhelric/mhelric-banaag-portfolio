@@ -1,13 +1,8 @@
 import { useRef, useState } from 'react'
-import { PROJECTS, type Project } from '../../data/projects'
+import { PROJECTS, PROJECT_PREVIEWS, type Project } from '../../data/projects'
+import { caseStudyPath, handleLinkClick } from '../../hooks/useRoute'
+import { ProjectMetrics } from '../ProjectMetrics'
 import { MobileBottomSheet } from './MobileBottomSheet'
-
-const PROJECT_PREVIEWS: Record<string, string> = {
-  'pass-vault': '/projects/pass-vault.webp',
-  'meru-art-studio': '/projects/meru-art-studio.webp',
-  'pokedex-lens': '/projects/pokedex-lens.webp',
-  mirusync: '/projects/mirusync.webp',
-}
 
 const TECH_TAG_STYLES: Record<string, string> = {
   JavaScript: 'border-amber-500/40 bg-amber-500/10 text-amber-700 dark:border-amber-400/30 dark:text-amber-300',
@@ -29,8 +24,25 @@ const TECH_TAG_STYLES: Record<string, string> = {
 
 const DEFAULT_TAG_STYLE = 'border-border bg-bg text-muted'
 
-function MobileProjectPreview({ project }: { project: Project }) {
+function MobileProjectPreview({ project, isActive }: { project: Project; isActive: boolean }) {
   const screenshot = PROJECT_PREVIEWS[project.id]
+
+  // Lovey Game is light enough (~45 KB JS) to run live, but only once its card is actually on screen.
+  if (project.id === 'lovey-games' && project.liveUrl && isActive) {
+    return (
+      <div className="relative h-full w-full overflow-hidden bg-bg">
+        {screenshot && (
+          <img src={screenshot} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover object-top" />
+        )}
+        <iframe
+          src={project.liveUrl}
+          title={`${project.title} live preview`}
+          tabIndex={-1}
+          className="pointer-events-none relative h-[200%] w-[200%] origin-top-left scale-50 border-0 bg-transparent"
+        />
+      </div>
+    )
+  }
 
   if (screenshot) {
     return (
@@ -44,19 +56,6 @@ function MobileProjectPreview({ project }: { project: Project }) {
     )
   }
 
-  if (project.id === 'lovey-games' && project.liveUrl) {
-    return (
-      <div className="relative h-full w-full overflow-hidden bg-bg">
-        <iframe
-          src={project.liveUrl}
-          title={`${project.title} live preview`}
-          loading="lazy"
-          tabIndex={-1}
-          className="pointer-events-none h-[200%] w-[200%] origin-top-left scale-50 border-0 bg-transparent"
-        />
-      </div>
-    )
-  }
 
   return (
     <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-accent/10 via-surface to-bg p-4 text-center">
@@ -142,7 +141,7 @@ export function MobileProjects() {
         onScroll={handleScroll}
         className="no-scrollbar mt-3 flex snap-x snap-mandatory overflow-x-auto"
       >
-        {PROJECTS.map((project) => {
+        {PROJECTS.map((project, idx) => {
           const isShipped = project.status === 'shipped'
           const visibleTags = project.techStack.slice(0, 3)
           const extraTagCount = Math.max(0, project.techStack.length - 3)
@@ -155,7 +154,7 @@ export function MobileProjects() {
               <div className="flex flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-sm dark:bg-[#111216]">
                 {/* Lightweight 16:10 Preview */}
                 <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border bg-bg">
-                  <MobileProjectPreview project={project} />
+                  <MobileProjectPreview project={project} isActive={idx === activeIdx} />
                   <span
                     className={`absolute top-2.5 left-2.5 rounded-full border px-2 py-0.5 font-mono text-[10px] font-medium backdrop-blur-md ${
                       isShipped
@@ -280,6 +279,8 @@ export function MobileProjects() {
           <div className="space-y-4 text-[13px] leading-relaxed">
             <p className="text-muted">{selectedProject.summary}</p>
 
+            <ProjectMetrics metrics={selectedProject.metrics} />
+
             {/* Full Tech Stack */}
             <div>
               <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted">
@@ -331,6 +332,18 @@ export function MobileProjects() {
 
             {/* Sheet Action Links */}
             <div className="flex flex-wrap gap-2 border-t border-border pt-3">
+              {selectedProject.caseStudy && (
+                <a
+                  href={caseStudyPath(selectedProject.id)}
+                  onClick={(e) => {
+                    setSelectedProject(null)
+                    handleLinkClick(e)
+                  }}
+                  className="inline-flex w-full items-center justify-center rounded-xl border border-accent/40 bg-accent/10 px-3.5 py-2.5 text-xs font-semibold text-accent"
+                >
+                  Read the full case study →
+                </a>
+              )}
               {selectedProject.liveUrl && (
                 <a
                   href={selectedProject.liveUrl}

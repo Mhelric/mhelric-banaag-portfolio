@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type TouchEvent } from 'react'
-import { PROJECTS, type Project } from '../data/projects'
+import { caseStudyPath, handleLinkClick } from '../hooks/useRoute'
+import { ProjectMetrics } from './ProjectMetrics'
+import { PROJECTS, PROJECT_PREVIEWS, type Project } from '../data/projects'
 
 const TECH_TAG_STYLES: Record<string, string> = {
   JavaScript: 'border-amber-500/40 bg-amber-500/10 text-amber-700 dark:border-amber-400/30 dark:text-amber-300',
@@ -141,13 +143,6 @@ function PassVaultSignInPreview({ isActive }: { isActive: boolean }) {
   )
 }
 
-const PROJECT_PREVIEWS: Record<string, string> = {
-  'pass-vault': '/projects/pass-vault.webp',
-  'meru-art-studio': '/projects/meru-art-studio.webp',
-  'pokedex-lens': '/projects/pokedex-lens.webp',
-  mirusync: '/projects/mirusync.webp',
-}
-
 function ProjectPreviewFrame({ project }: { project: Project }) {
   const previewSrc = PROJECT_PREVIEWS[project.id]
   if (previewSrc) {
@@ -182,7 +177,8 @@ export function Projects() {
   const sectionRef = useRef<HTMLElement | null>(null)
   const [isSectionNear, setIsSectionNear] = useState(false)
   const [currentIndex, setCurrentIndex] = useState(0)
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null)
+  // Live iframes are opt-in: only the project the visitor asked to preview gets mounted.
+  const [liveProjectId, setLiveProjectId] = useState<string | null>(null)
   const [touchStartX, setTouchStartX] = useState<number | null>(null)
 
   const totalSlides = PROJECTS.length
@@ -225,18 +221,25 @@ export function Projects() {
   }
 
   useEffect(() => {
+    // Arrow keys move the carousel only while it is on screen and the user isn't typing somewhere.
+    if (!isSectionNear) return
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setSelectedProject(null)
-      } else if (!selectedProject && event.key === 'ArrowLeft') {
+      const target = event.target
+      if (
+        target instanceof Element &&
+        target.closest('input, textarea, select, [contenteditable="true"], [role="dialog"]')
+      ) {
+        return
+      }
+      if (event.key === 'ArrowLeft') {
         setCurrentIndex((prev) => (prev === 0 ? totalSlides - 1 : prev - 1))
-      } else if (!selectedProject && event.key === 'ArrowRight') {
+      } else if (event.key === 'ArrowRight') {
         setCurrentIndex((prev) => (prev === totalSlides - 1 ? 0 : prev + 1))
       }
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [selectedProject, totalSlides])
+  }, [isSectionNear, totalSlides])
 
   return (
     <section
@@ -291,6 +294,8 @@ export function Projects() {
           <p className="mt-2 text-sm leading-relaxed text-muted sm:mt-2.5">
             {activeProject.summary}
           </p>
+
+          <ProjectMetrics metrics={activeProject.metrics} className="mt-3.5" />
 
           {/* Colored Tech Stack Pills */}
           <ul
@@ -360,13 +365,13 @@ export function Projects() {
               )}
 
               {activeProject.caseStudy && (
-                <button
-                  type="button"
-                  onClick={() => setSelectedProject(activeProject)}
-                  className="inline-flex w-full whitespace-nowrap items-center justify-center rounded-lg border border-border bg-surface px-4 py-2 text-xs font-medium text-muted transition-colors hover:border-black/20 hover:text-text dark:hover:border-white/25 sm:w-auto"
+                <a
+                  href={caseStudyPath(activeProject.id)}
+                  onClick={handleLinkClick}
+                  className="inline-flex w-full whitespace-nowrap items-center justify-center rounded-lg border border-border bg-surface px-4 py-2 text-xs font-medium text-text transition-colors hover:border-accent/50 sm:w-auto"
                 >
-                  Case Study
-                </button>
+                  Read Case Study →
+                </a>
               )}
             </div>
           )}
@@ -422,13 +427,9 @@ export function Projects() {
           >
             {PROJECTS.map((project, slideIndex) => {
               const projectShipped = project.status === 'shipped'
-              // Preload current slide as well as neighbors (slideIndex - 1, slideIndex, slideIndex + 1)
-              // or all when section is near, so transitions are instant and never flash a loading/buggy state.
-              const isNearby =
-                Math.abs(slideIndex - currentIndex) <= 1 ||
-                (currentIndex === 0 && slideIndex === totalSlides - 1) ||
-                (currentIndex === totalSlides - 1 && slideIndex === 0)
-              const shouldMountIframe = isSectionNear && isNearby
+              // Pass-Vault sends X-Frame-Options: DENY, so it can't be embedded; it gets its animated sign-in preview instead.
+              const canEmbed = Boolean(project.liveUrl) && project.id !== 'pass-vault'
+              const isLive = canEmbed && liveProjectId === project.id && slideIndex === currentIndex
               const cleanDomain = project.liveUrl
                 ? project.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')
                 : 'In development'
@@ -444,14 +445,42 @@ export function Projects() {
                         {cleanDomain}
                       </span>
                     </div>
-                    {projectShipped && (
-                      <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
-                        Live
-                      </span>
+                    {canEmbed ? (
+                      <button
+                        type="button"
+                        tabIndex={slideIndex === currentIndex ? 0 : -1}
+                        onClick={() => setLiveProjectId(isLive ? null : project.id)}
+                        aria-pressed={isLive}
+                        className={`rounded-md border px-2 py-0.5 text-[11px] font-medium transition-colors ${
+                          isLive
+                            ? 'border-accent/50 bg-accent/15 text-accent'
+                            : 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-400'
+                        }`}
+                      >
+                        {isLive ? '■ Stop preview' : '▶ Try it live'}
+                      </button>
+                    ) : (
+                      projectShipped && (
+                        <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
+                          Live
+                        </span>
+                      )
                     )}
                   </div>
 
-                  {projectShipped && project.liveUrl ? (
+                  {isLive && project.liveUrl ? (
+                    <div className="relative aspect-[16/10] max-h-[50svh] w-full overflow-hidden bg-bg">
+                      {/* Screenshot underneath so there's no blank flash while the app boots */}
+                      <div className="absolute inset-0">
+                        <ProjectPreviewFrame project={project} />
+                      </div>
+                      <iframe
+                        src={project.liveUrl}
+                        title={`${project.title} live preview`}
+                        className="relative h-[200%] w-[200%] origin-top-left scale-50 border-0 bg-transparent"
+                      />
+                    </div>
+                  ) : projectShipped && project.liveUrl ? (
                     <a
                       href={project.liveUrl}
                       target="_blank"
@@ -462,20 +491,6 @@ export function Projects() {
                       {/* Pass-Vault enforces strict zero-knowledge security headers (X-Frame-Options: DENY), so browsers block iframe embeds. Show its live animated Sign In preview instead. */}
                       {project.id === 'pass-vault' ? (
                         <PassVaultSignInPreview isActive={isSectionNear && slideIndex === currentIndex} />
-                      ) : shouldMountIframe ? (
-                        <div className="relative h-full w-full">
-                          {/* Image preview sits under iframe so there is never a blank/flickering background while iframe paints */}
-                          <div className="absolute inset-0">
-                            <ProjectPreviewFrame project={project} />
-                          </div>
-                          <iframe
-                            src={project.liveUrl}
-                            title={`${project.title} live preview`}
-                            loading="lazy"
-                            tabIndex={-1}
-                            className="relative h-[200%] w-[200%] origin-top-left scale-50 border-0 bg-transparent"
-                          />
-                        </div>
                       ) : (
                         <ProjectPreviewFrame project={project} />
                       )}
@@ -497,129 +512,6 @@ export function Projects() {
         </div>
       </div>
 
-      {/* Case Study Modal */}
-      {selectedProject && selectedProject.caseStudy && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="case-study-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-3 sm:p-4"
-          onClick={() => setSelectedProject(null)}
-        >
-          <div
-            className="max-h-[85svh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-border bg-surface p-5 shadow-2xl sm:p-8"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-start justify-between gap-4 border-b border-border pb-4">
-              <div>
-                <p className="text-xs font-medium uppercase tracking-wider text-accent">
-                  Project Case Study
-                </p>
-                <h3
-                  id="case-study-title"
-                  className="mt-1 text-lg font-bold text-text sm:text-2xl"
-                >
-                  {selectedProject.title}
-                </h3>
-                <p className="mt-0.5 text-sm text-muted">{selectedProject.tagline}</p>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setSelectedProject(null)}
-                className="shrink-0 whitespace-nowrap rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-muted hover:text-text"
-              >
-                Close
-              </button>
-            </div>
-
-            <div className="mt-5 space-y-4 text-sm leading-relaxed sm:mt-6 sm:space-y-5">
-              <div>
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-text">
-                  The Problem
-                </h4>
-                <p className="mt-1.5 text-muted">
-                  {selectedProject.caseStudy.problem}
-                </p>
-              </div>
-
-              <div>
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-text">
-                  My Role
-                </h4>
-                <p className="mt-1.5 text-muted">
-                  {selectedProject.caseStudy.role}
-                </p>
-              </div>
-
-              <div>
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-text">
-                  Key Challenges Solved
-                </h4>
-                <p className="mt-1.5 text-muted">
-                  {selectedProject.caseStudy.challenges}
-                </p>
-              </div>
-
-              <div>
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-text">
-                  Outcome
-                </h4>
-                <p className="mt-1.5 text-muted">
-                  {selectedProject.caseStudy.outcome}
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-6 flex flex-wrap items-center justify-end gap-2.5 border-t border-border pt-4 sm:gap-3">
-              {selectedProject.repoUrl && (
-                <a
-                  href={selectedProject.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 whitespace-nowrap rounded-lg border border-border bg-bg px-4 py-2 text-center text-xs font-medium text-text hover:border-black/20 dark:hover:border-white/25 sm:flex-initial"
-                >
-                  View Source on GitHub
-                </a>
-              )}
-              {selectedProject.apkUrl && (
-                <a
-                  href={selectedProject.apkUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex flex-1 whitespace-nowrap items-center justify-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 text-center text-xs font-medium text-emerald-700 transition-colors hover:bg-emerald-500/20 dark:border-emerald-400/35 dark:text-emerald-300 dark:hover:bg-emerald-500/20 sm:flex-initial"
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="h-3.5 w-3.5 shrink-0"
-                    aria-hidden="true"
-                  >
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                    <polyline points="7 10 12 15 17 10" />
-                    <line x1="12" x2="12" y1="15" y2="3" />
-                  </svg>
-                  Download Latest APK
-                </a>
-              )}
-              {selectedProject.liveUrl && (
-                <a
-                  href={selectedProject.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 whitespace-nowrap rounded-lg bg-accent px-4 py-2 text-center text-xs font-medium text-white hover:opacity-90 sm:flex-initial"
-                >
-                  Open Live App
-                </a>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   )
 }

@@ -5,6 +5,11 @@ export interface CaseStudy {
   outcome: string
 }
 
+export interface ProjectMetric {
+  value: string
+  label: string
+}
+
 export interface Project {
   id: string
   title: string
@@ -17,7 +22,18 @@ export interface Project {
   repoUrl?: string
   apkUrl?: string
   featured?: boolean
+  /** Real, verifiable numbers (repo + live-site measurements, Nov 2026) */
+  metrics?: ProjectMetric[]
   caseStudy?: CaseStudy
+}
+
+/** Static screenshots used as previews (cheap to load, no live iframe needed). */
+export const PROJECT_PREVIEWS: Record<string, string> = {
+  'pass-vault': '/projects/pass-vault.webp',
+  'meru-art-studio': '/projects/meru-art-studio.webp',
+  'pokedex-lens': '/projects/pokedex-lens.webp',
+  mirusync: '/projects/mirusync.webp',
+  'lovey-games': '/projects/lovey-game.webp',
 }
 
 export const PROJECTS: Project[] = [
@@ -41,6 +57,11 @@ export const PROJECTS: Project[] = [
     ],
     status: 'shipped',
     featured: true,
+    metrics: [
+      { value: '5', label: 'package monorepo' },
+      { value: '23', label: 'crypto & core unit tests' },
+      { value: '3', label: 'platforms: web, Android, extension' },
+    ],
     liveUrl: 'https://pass-vault-mhel.vercel.app/',
     apkUrl: 'https://github.com/Mhelric/password-manager/releases/latest',
     caseStudy: {
@@ -73,6 +94,11 @@ export const PROJECTS: Project[] = [
     ],
     status: 'shipped',
     featured: true,
+    metrics: [
+      { value: '45', label: 'Row-Level Security policies' },
+      { value: '14', label: 'SQL migrations' },
+      { value: '71', label: 'unit tests' },
+    ],
     liveUrl: 'https://meru-art-studio.vercel.app/',
     repoUrl: 'https://github.com/Mhelric/meru-art-studio',
     caseStudy: {
@@ -96,6 +122,11 @@ export const PROJECTS: Project[] = [
     techStack: ['JavaScript', 'HTML5', 'CSS3', 'PokéAPI', 'SerpAPI (Google Lens)', 'Vercel'],
     status: 'shipped',
     featured: true,
+    metrics: [
+      { value: '2', label: 'APIs bridged: PokéAPI + Lens' },
+      { value: '84', label: 'commits' },
+      { value: '0', label: 'frameworks: vanilla JS' },
+    ],
     liveUrl: 'https://pokedex-app-v01.vercel.app/',
     repoUrl: 'https://github.com/Mhelric/pokedex',
     caseStudy: {
@@ -131,6 +162,11 @@ export const PROJECTS: Project[] = [
     ],
     status: 'shipped',
     featured: true,
+    metrics: [
+      { value: '30', label: 'Android releases via CI' },
+      { value: '71', label: 'APK downloads' },
+      { value: '2', label: 'providers unified: MAL + AniList' },
+    ],
     liveUrl: 'https://mirusync.vercel.app/',
     repoUrl: 'https://github.com/Mhelric/MiruSync',
     apkUrl: 'https://github.com/Mhelric/MiruSync/releases/latest',
@@ -163,6 +199,11 @@ export const PROJECTS: Project[] = [
     ],
     status: 'shipped',
     featured: true,
+    metrics: [
+      { value: '45 KB', label: 'gzipped JS, measured live' },
+      { value: '4', label: 'real-time multiplayer games' },
+      { value: '12', label: 'Android releases via CI' },
+    ],
     liveUrl: 'https://lovey-game.vercel.app/',
     repoUrl: 'https://github.com/Mhelric/lovey-game',
     apkUrl: 'https://github.com/Mhelric/lovey-game/releases/latest',

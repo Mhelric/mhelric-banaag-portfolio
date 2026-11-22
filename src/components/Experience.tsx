@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef } from 'react'
+import { useDialogFocus } from '../hooks/useDialogFocus'
 import { CERTIFICATIONS, type Certification } from '../data/certifications'
 import { CertificationCoverflow } from './CertificationCoverflow'
 import { GitHubActivity } from './GitHubActivity'
@@ -19,6 +20,9 @@ export function Experience() {
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [selectedCert])
+
+  const dialogRef0 = useRef<HTMLDivElement | null>(null)
+  useDialogFocus(dialogRef0, selectedCert !== null)
 
   return (
     <section
@@ -149,6 +153,7 @@ export function Experience() {
       {/* Certificate Lightbox Modal */}
       {selectedCert && (
         <div
+          ref={dialogRef0}
           role="dialog"
           aria-modal="true"
           aria-labelledby="cert-modal-title"
