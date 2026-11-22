@@ -28,7 +28,7 @@ export function MobileHero({ onExploreProjects }: MobileHeroProps) {
       </div>
 
       {/* Playful Architectural Portrait Stage */}
-      <div className="relative mx-auto w-full max-w-[360px] min-h-[170px] max-h-[40svh] flex-1 overflow-hidden rounded-3xl border border-border/80 bg-surface/40 dark:border-white/10 dark:bg-[#111216]/55">
+      <div className="relative mx-auto w-full max-w-[360px] md:max-w-[440px] min-h-[170px] max-h-[40svh] flex-1 overflow-hidden rounded-3xl border border-border/80 bg-surface/40 dark:border-white/10 dark:bg-[#111216]/55">
         {/* Subtle Architectural Corner Ticks */}
         <span
           aria-hidden="true"

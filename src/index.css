@@ -339,3 +339,31 @@ body::before {
     transform: translateY(-5px);
   }
 }
+
+
+/* Tablet held upright: it reuses the mobile layout, so scale the type and column up
+   so it reads like a tablet layout rather than a stretched phone. Plain (unlayered) CSS
+   so it overrides the Tailwind utilities used inside the mobile components. */
+@media (min-width: 768px) and (max-width: 1366px) and (orientation: portrait) {
+  .mobile-deck > section {
+    max-width: 720px;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+  .mobile-header {
+    max-width: 720px;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+  .mobile-deck .text-\[9px\],
+  .mobile-deck .text-\[9\.5px\] { font-size: 11.5px; }
+  .mobile-deck .text-\[10px\] { font-size: 12px; }
+  .mobile-deck .text-\[11px\] { font-size: 13px; }
+  .mobile-deck .text-xs { font-size: 14px; }
+  .mobile-deck .text-\[13px\] { font-size: 15.5px; }
+  .mobile-deck .text-sm { font-size: 16px; }
+  .mobile-deck .text-base { font-size: 19px; }
+  .mobile-deck .text-xl { font-size: 28px; }
+  .mobile-deck .text-2xl { font-size: 32px; }
+  .mobile-deck #mobile-hero-heading { font-size: 2.75rem; }
+}

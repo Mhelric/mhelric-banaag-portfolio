@@ -11,9 +11,11 @@ type ViewTransitionDocument = Document & {
 
 interface MobileHeaderProps {
   onLogoClick: () => void
+  /** Span the full screen width (tablet landscape) instead of the centered mobile column */
+  wide?: boolean
 }
 
-export function MobileHeader({ onLogoClick }: MobileHeaderProps) {
+export function MobileHeader({ onLogoClick, wide = false }: MobileHeaderProps) {
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     if (typeof document === 'undefined') return 'dark'
     return document.documentElement.classList.contains('light') ? 'light' : 'dark'
@@ -88,7 +90,7 @@ export function MobileHeader({ onLogoClick }: MobileHeaderProps) {
 
   return (
     <header
-      className="pointer-events-none fixed inset-x-0 top-0 z-50 flex items-center justify-between px-4 pt-3 pb-2"
+      className={`pointer-events-none fixed inset-x-0 top-0 z-50 mx-auto flex items-center justify-between pt-3 pb-2 ${wide ? 'px-6' : 'mobile-header max-w-[640px] px-4'}`}
       style={{ paddingTop: 'max(0.75rem, env(safe-area-inset-top))' }}
     >
       <button

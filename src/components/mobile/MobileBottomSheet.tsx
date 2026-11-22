@@ -41,7 +41,7 @@ export function MobileBottomSheet({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="flex max-h-[86svh] w-full flex-col rounded-t-3xl border-t border-border bg-surface shadow-[0_-20px_50px_rgba(0,0,0,0.45)] dark:border-white/12 dark:bg-[#111216] animate-[sheetUp_0.26s_cubic-bezier(0.22,1,0.36,1)]"
+        className="flex max-h-[86svh] w-full max-w-[640px] flex-col rounded-t-3xl border-t border-border bg-surface shadow-[0_-20px_50px_rgba(0,0,0,0.45)] dark:border-white/12 dark:bg-[#111216] animate-[sheetUp_0.26s_cubic-bezier(0.22,1,0.36,1)]"
         style={{ paddingBottom: 'max(1rem, env(safe-area-inset-bottom))' }}
       >
         {/* Drag Handle */}
