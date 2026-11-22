@@ -143,7 +143,7 @@ export function CertificationCoverflow({
                     <button
                       type="button"
                       onClick={() => onSelectCert(cert)}
-                      className="rounded-lg bg-accent px-3.5 py-1.5 text-xs font-medium text-white transition-opacity hover:opacity-90"
+                      className="rounded-lg bg-accent-solid px-3.5 py-1.5 text-xs font-medium text-white transition-opacity hover:opacity-90"
                     >
                       Preview Certificate
                     </button>

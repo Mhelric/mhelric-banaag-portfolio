@@ -104,7 +104,7 @@ export function MobileContact() {
             setSendStatus('idle')
             setIsMessageOpen(true)
           }}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-accent py-3 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(79,140,255,0.4)] transition-opacity active:opacity-90"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-accent-solid py-3 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(79,140,255,0.4)] transition-opacity active:opacity-90"
         >
           Send a Message
           <span aria-hidden="true">→</span>
@@ -190,7 +190,7 @@ export function MobileContact() {
             <button
               type="button"
               onClick={() => setIsMessageOpen(false)}
-              className="w-full rounded-xl bg-accent py-2.5 text-xs font-semibold text-white"
+              className="w-full rounded-xl bg-accent-solid py-2.5 text-xs font-semibold text-white"
             >
               Done
             </button>
@@ -260,7 +260,7 @@ export function MobileContact() {
             <button
               type="submit"
               disabled={sendStatus === 'sending'}
-              className="w-full rounded-xl bg-accent py-3 text-xs font-semibold text-white shadow-[0_6px_20px_rgba(79,140,255,0.35)] disabled:opacity-50"
+              className="w-full rounded-xl bg-accent-solid py-3 text-xs font-semibold text-white shadow-[0_6px_20px_rgba(79,140,255,0.35)] disabled:opacity-50"
             >
               {sendStatus === 'sending' ? 'Sending...' : 'Send Message →'}
             </button>

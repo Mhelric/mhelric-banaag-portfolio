@@ -297,7 +297,7 @@ export function Navbar() {
                     aria-current={isActive ? 'page' : undefined}
                     className={`group relative flex items-center rounded-full px-3 py-2 text-xs font-medium transition-all duration-300 ease-out ${
                       isActive
-                        ? 'bg-accent text-white shadow-[0_0_16px_rgba(79,140,255,0.45)]'
+                        ? 'bg-accent-solid text-white shadow-[0_0_16px_rgba(79,140,255,0.45)]'
                         : 'text-muted hover:bg-black/5 hover:text-text dark:hover:bg-white/8 dark:hover:text-white'
                     }`}
                   >

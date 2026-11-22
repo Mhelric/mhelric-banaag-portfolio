@@ -322,7 +322,7 @@ export function Projects() {
                   href={activeProject.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex flex-1 whitespace-nowrap items-center justify-center rounded-lg bg-accent px-4 py-2 text-xs font-medium text-white transition-opacity hover:opacity-90 sm:flex-initial"
+                  className="inline-flex flex-1 whitespace-nowrap items-center justify-center rounded-lg bg-accent-solid px-4 py-2 text-xs font-medium text-white transition-opacity hover:opacity-90 sm:flex-initial"
                 >
                   Live Demo ↗
                 </a>

@@ -204,7 +204,7 @@ export function Experience() {
                   href={selectedCert.pdfUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-lg bg-accent px-4 py-2 text-xs font-medium text-white hover:opacity-90"
+                  className="rounded-lg bg-accent-solid px-4 py-2 text-xs font-medium text-white hover:opacity-90"
                 >
                   Open Original PDF ↗
                 </a>

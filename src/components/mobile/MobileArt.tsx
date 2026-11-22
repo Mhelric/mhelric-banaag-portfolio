@@ -181,7 +181,7 @@ export function MobileArt() {
                     lightboxIdx === ARTWORKS.length - 1 ? 0 : lightboxIdx + 1
                   )
                 }
-                className="flex-1 rounded-xl bg-accent py-2.5 text-xs font-semibold text-white"
+                className="flex-1 rounded-xl bg-accent-solid py-2.5 text-xs font-semibold text-white"
               >
                 Next →
               </button>
@@ -238,7 +238,7 @@ export function MobileArt() {
             href={MERU_ART_STUDIO_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex w-full items-center justify-center rounded-xl bg-accent py-2.5 text-xs font-semibold text-white"
+            className="inline-flex w-full items-center justify-center rounded-xl bg-accent-solid py-2.5 text-xs font-semibold text-white"
           >
             Open Meru Art Studio ↗
           </a>

@@ -57,7 +57,7 @@ export function MobileExperience() {
               onClick={() => setActiveTab(tab.id)}
               className={`rounded-lg py-1.5 text-xs font-semibold transition-all ${
                 isActive
-                  ? 'bg-accent text-white shadow-[0_2px_12px_rgba(79,140,255,0.4)]'
+                  ? 'bg-accent-solid text-white shadow-[0_2px_12px_rgba(79,140,255,0.4)]'
                   : 'text-muted hover:text-text'
               }`}
             >
@@ -257,7 +257,7 @@ export function MobileExperience() {
                 href={selectedCert.pdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center rounded-xl bg-accent py-2.5 text-xs font-semibold text-white"
+                className="inline-flex w-full items-center justify-center rounded-xl bg-accent-solid py-2.5 text-xs font-semibold text-white"
               >
                 Open Original PDF ↗
               </a>

@@ -24,7 +24,8 @@ export function MobileScrollRail({
   return (
     <nav
       aria-label="Section navigation"
-      aria-hidden={!visible}
+      // inert (not just aria-hidden) so the hidden rail's buttons also leave the tab order
+      inert={!visible}
       className={`fixed top-1/2 right-2.5 z-50 -translate-y-1/2 transition-all duration-300 ease-out ${
         visible
           ? 'pointer-events-auto translate-x-0 opacity-100'
@@ -47,7 +48,7 @@ export function MobileScrollRail({
               aria-current={isActive ? 'page' : undefined}
               className={`flex h-9 w-9 items-center justify-center rounded-full transition-all duration-200 ${
                 isActive
-                  ? 'bg-accent text-white shadow-[0_0_14px_rgba(79,140,255,0.55)] scale-105'
+                  ? 'bg-accent-solid text-white shadow-[0_0_14px_rgba(79,140,255,0.55)] scale-105'
                   : 'text-muted hover:bg-black/5 hover:text-text dark:hover:bg-white/10 dark:hover:text-white'
               }`}
             >

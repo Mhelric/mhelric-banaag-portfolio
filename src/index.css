@@ -8,6 +8,8 @@
   --color-text: #ededed;
   --color-muted: #8a8a8f;
   --color-accent: #4f8cff;
+  /* Filled buttons with white text: darker than --color-accent so contrast passes WCAG AA (5.2:1) */
+  --color-accent-solid: #2563eb;
 
   --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
@@ -31,6 +33,7 @@
   --color-text: #0f172a;
   --color-muted: #475569;
   --color-accent: #1d4ed8;
+  --color-accent-solid: #1d4ed8;
   --grid-dot-color: rgba(15, 23, 42, 0.2);
   --ambient-glow: rgba(29, 78, 216, 0.08);
   --cursor-color: #0f172a;

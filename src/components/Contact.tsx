@@ -406,7 +406,7 @@ export function Contact() {
                   <button
                     type="submit"
                     disabled={sendStatus === 'sending'}
-                    className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2 text-xs font-semibold text-white shadow-[0_0_20px_rgba(79,140,255,0.4)] transition-all hover:brightness-110 disabled:opacity-50"
+                    className="inline-flex items-center gap-2 rounded-lg bg-accent-solid px-4 py-2 text-xs font-semibold text-white shadow-[0_0_20px_rgba(79,140,255,0.4)] transition-all hover:brightness-110 disabled:opacity-50"
                   >
                     <span>{sendStatus === 'sending' ? 'Sending...' : 'Send Message'}</span>
                     <svg

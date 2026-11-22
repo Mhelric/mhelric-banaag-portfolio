@@ -207,7 +207,7 @@ export function MobileProjects() {
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex flex-1 items-center justify-center rounded-xl bg-accent px-3 py-2 text-xs font-semibold text-white"
+                        className="inline-flex flex-1 items-center justify-center rounded-xl bg-accent-solid px-3 py-2 text-xs font-semibold text-white"
                       >
                         Live Demo ↗
                       </a>
@@ -349,7 +349,7 @@ export function MobileProjects() {
                   href={selectedProject.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex flex-1 items-center justify-center rounded-xl bg-accent px-3.5 py-2.5 text-xs font-semibold text-white"
+                  className="inline-flex flex-1 items-center justify-center rounded-xl bg-accent-solid px-3.5 py-2.5 text-xs font-semibold text-white"
                 >
                   Open Live App ↗
                 </a>

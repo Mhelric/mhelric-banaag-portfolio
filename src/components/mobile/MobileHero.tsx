@@ -13,7 +13,7 @@ export function MobileHero({ onExploreProjects }: MobileHeroProps) {
     <section
       id="hero"
       aria-labelledby="mobile-hero-heading"
-      className="flex h-[100svh] snap-start snap-always flex-col justify-between px-4 pt-16 pb-5"
+      className="flex h-[100svh] snap-start snap-always flex-col justify-between gap-4 px-4 pt-16 pb-5 [@media(max-height:700px)]:gap-3"
       style={{ paddingBottom: 'max(1.25rem, env(safe-area-inset-bottom))' }}
     >
       {/* Top Status Pill */}
@@ -28,7 +28,7 @@ export function MobileHero({ onExploreProjects }: MobileHeroProps) {
       </div>
 
       {/* Playful Architectural Portrait Stage */}
-      <div className="relative mx-auto my-2 flex w-full max-w-[360px] flex-1 items-end justify-center overflow-hidden rounded-3xl border border-border/80 bg-surface/40 px-3 pt-2 dark:border-white/10 dark:bg-[#111216]/55">
+      <div className="relative mx-auto w-full max-w-[360px] min-h-[170px] max-h-[40svh] flex-1 overflow-hidden rounded-3xl border border-border/80 bg-surface/40 dark:border-white/10 dark:bg-[#111216]/55">
         {/* Subtle Architectural Corner Ticks */}
         <span
           aria-hidden="true"
@@ -39,14 +39,8 @@ export function MobileHero({ onExploreProjects }: MobileHeroProps) {
           className="pointer-events-none absolute top-3 right-3 h-3 w-3 border-t-2 border-r-2 border-accent/60"
         />
 
-        {/* Radial Electric Blue Glow */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-1/2 h-52 w-52 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.16)_0%,transparent_70%)] dark:bg-[radial-gradient(circle,rgba(79,140,255,0.22)_0%,transparent_70%)]"
-        />
-
         {/* Playful Floating Micro-Badges */}
-        <span className="pointer-events-none absolute top-7 left-3 z-20 rounded-xl border border-border bg-surface/90 px-2.5 py-1 font-mono text-[10px] font-semibold text-text shadow-md backdrop-blur-md animate-[floatSlow_4.6s_ease-in-out_infinite] dark:border-white/12 dark:bg-[#161820]/90">
+        <span className="pointer-events-none absolute top-7 left-3 z-20 rounded-xl border border-border bg-surface/90 px-2 py-1 font-mono text-[9px] font-semibold text-text shadow-md backdrop-blur-md animate-[floatSlow_4.6s_ease-in-out_infinite] dark:border-white/12 dark:bg-[#161820]/90">
           React · TS · Supabase
         </span>
 
@@ -58,7 +52,7 @@ export function MobileHero({ onExploreProjects }: MobileHeroProps) {
           Cavite, PH
         </span>
 
-        {/* Portrait Cutout */}
+        {/* Portrait cutout: drop-shadow traces the transparent silhouette, so the glow surrounds the whole figure */}
         <img
           src="/mhelric-profile.webp"
           alt="Mhelric Banaag portrait"
@@ -66,7 +60,7 @@ export function MobileHero({ onExploreProjects }: MobileHeroProps) {
           height={1167}
           decoding="async"
           fetchPriority="high"
-          className="relative z-10 hidden h-full max-h-[37svh] w-auto object-contain object-bottom dark:block"
+          className="absolute bottom-0 left-1/2 z-10 h-[94%] w-auto max-w-none -translate-x-1/2 object-contain object-bottom [filter:drop-shadow(0_0_6px_rgba(79,140,255,0.32))_drop-shadow(0_0_22px_rgba(79,140,255,0.16))] hidden dark:block"
         />
         <img
           src="/mhelric-profile-light.webp"
@@ -75,7 +69,7 @@ export function MobileHero({ onExploreProjects }: MobileHeroProps) {
           width={800}
           height={1167}
           decoding="async"
-          className="relative z-10 block h-full max-h-[37svh] w-auto object-contain object-bottom dark:hidden"
+          className="absolute bottom-0 left-1/2 z-10 h-[94%] w-auto max-w-none -translate-x-1/2 object-contain object-bottom [filter:drop-shadow(0_0_6px_rgba(37,99,235,0.22))_drop-shadow(0_0_22px_rgba(37,99,235,0.1))] block dark:hidden"
         />
 
         {/* Bottom stage fade */}
@@ -89,13 +83,13 @@ export function MobileHero({ onExploreProjects }: MobileHeroProps) {
       <div className="flex flex-col">
         <h1
           id="mobile-hero-heading"
-          className="text-[clamp(1.4rem,6.2vw,1.9rem)] font-bold leading-[1.1] tracking-tight text-text"
+          className="text-[clamp(1.5rem,6.6vw,2rem)] font-bold leading-[1.15] tracking-tight text-text"
         >
           I design, draw, and <span className="text-accent">ship</span> web apps
           people enjoy using.
         </h1>
 
-        <p className="mt-2 text-[13px] leading-relaxed text-muted">
+        <p className="mt-3 text-sm leading-relaxed text-muted [@media(max-height:700px)]:mt-2 [@media(max-height:700px)]:text-[13px]">
           Hi, I&apos;m <strong className="font-semibold text-text">Mhelric Banaag</strong>, a
           CS graduate building{' '}
           <span className="text-text">React &amp; TypeScript apps on Supabase</span>, and a
@@ -103,11 +97,11 @@ export function MobileHero({ onExploreProjects }: MobileHeroProps) {
         </p>
 
         {/* Primary Action Buttons */}
-        <div className="mt-3.5 flex items-center gap-2.5">
+        <div className="mt-5 flex items-center gap-3 [@media(max-height:700px)]:mt-4">
           <button
             type="button"
             onClick={onExploreProjects}
-            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-accent px-4 py-2.5 text-xs font-semibold text-white shadow-[0_8px_22px_rgba(79,140,255,0.38)] transition-transform active:scale-[0.98]"
+            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-accent-solid px-4 py-3 text-sm font-semibold text-white shadow-[0_8px_22px_rgba(79,140,255,0.38)] transition-transform active:scale-[0.98]"
           >
             View Projects
             <span aria-hidden="true">↓</span>
@@ -117,20 +111,20 @@ export function MobileHero({ onExploreProjects }: MobileHeroProps) {
             href="/resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex flex-1 items-center justify-center rounded-xl border border-border bg-surface px-4 py-2.5 text-xs font-semibold text-text transition-transform active:scale-[0.98] dark:border-white/12 dark:bg-[#111216]"
+            className="inline-flex flex-1 items-center justify-center rounded-xl border border-border bg-surface px-4 py-3 text-sm font-semibold text-text transition-transform active:scale-[0.98] dark:border-white/12 dark:bg-[#111216]"
           >
             Resume ↗
           </a>
         </div>
 
         {/* Clean Non-Truncated 3-Column Metadata Strip */}
-        <dl className="mt-3.5 grid grid-cols-3 gap-2 rounded-2xl border border-border bg-surface/75 px-3 py-2.5 dark:border-white/10 dark:bg-[#111216]/75">
+        <dl className="mt-4 grid grid-cols-3 gap-2 rounded-2xl border border-border bg-surface/75 px-3 py-3 [@media(max-height:700px)]:mt-3 [@media(max-height:700px)]:py-2.5 dark:border-white/10 dark:bg-[#111216]/75">
           {HIGHLIGHTS.map((item) => (
             <div key={item.label} className="text-center">
-              <dt className="font-mono text-[9.5px] uppercase tracking-wider text-muted">
+              <dt className="font-mono text-[10px] uppercase tracking-wider text-muted">
                 {item.label}
               </dt>
-              <dd className="mt-0.5 text-[11px] font-semibold text-text">
+              <dd className="mt-1 text-xs font-semibold text-text">
                 {item.value}
               </dd>
             </div>
@@ -138,7 +132,7 @@ export function MobileHero({ onExploreProjects }: MobileHeroProps) {
         </dl>
 
         {/* Subtle Swipe Cue */}
-        <p className="mt-2.5 text-center font-mono text-[10px] tracking-widest text-muted/75 uppercase">
+        <p className="mt-3.5 text-center font-mono text-[10px] tracking-widest text-muted/75 uppercase [@media(max-height:700px)]:hidden">
           Swipe up to explore
         </p>
       </div>

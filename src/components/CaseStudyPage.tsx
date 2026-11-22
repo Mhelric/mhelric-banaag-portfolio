@@ -43,7 +43,7 @@ export function CaseStudyPage({ projectId }: { projectId: string }) {
         <a
           href="/#projects"
           onClick={handleLinkClick}
-          className="mt-6 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white"
+          className="mt-6 rounded-lg bg-accent-solid px-4 py-2 text-sm font-medium text-white"
         >
           See all projects
         </a>
@@ -94,7 +94,7 @@ export function CaseStudyPage({ projectId }: { projectId: string }) {
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90"
+              className="rounded-lg bg-accent-solid px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90"
             >
               Live demo ↗
             </a>

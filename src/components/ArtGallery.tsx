@@ -251,7 +251,7 @@ export function ArtGallery() {
             href={MERU_ART_STUDIO_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 whitespace-nowrap rounded-lg bg-accent px-4 py-2 text-center text-xs font-medium text-white transition-opacity hover:opacity-90 sm:flex-initial"
+            className="flex-1 whitespace-nowrap rounded-lg bg-accent-solid px-4 py-2 text-center text-xs font-medium text-white transition-opacity hover:opacity-90 sm:flex-initial"
           >
             Meru Art Studio ↗
           </a>
@@ -377,7 +377,7 @@ export function ArtGallery() {
                     href={MERU_ART_STUDIO_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 whitespace-nowrap rounded-lg bg-accent px-3.5 py-2 text-center text-xs font-medium text-white transition-opacity hover:opacity-90 sm:flex-initial"
+                    className="flex-1 whitespace-nowrap rounded-lg bg-accent-solid px-3.5 py-2 text-center text-xs font-medium text-white transition-opacity hover:opacity-90 sm:flex-initial"
                   >
                     Meru Art Studio ↗
                   </a>
@@ -501,7 +501,7 @@ export function ArtGallery() {
                 href={MERU_ART_STUDIO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 whitespace-nowrap rounded-lg bg-accent px-5 py-2.5 text-center text-xs font-medium text-white transition-opacity hover:opacity-90 sm:flex-initial"
+                className="flex-1 whitespace-nowrap rounded-lg bg-accent-solid px-5 py-2.5 text-center text-xs font-medium text-white transition-opacity hover:opacity-90 sm:flex-initial"
               >
                 Open Meru Art Studio ↗
               </a>
