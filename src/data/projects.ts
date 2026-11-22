@@ -3,12 +3,12 @@ export interface CaseStudy {
   role: string
   challenges: string
   outcome: string
-  aiWorkflowNote: string
 }
 
 export interface Project {
   id: string
   title: string
+  tagline: string
   category: string
   summary: string
   techStack: string[]
@@ -23,7 +23,8 @@ export interface Project {
 export const PROJECTS: Project[] = [
   {
     id: 'pass-vault',
-    title: 'Pass-Vault | Zero-Knowledge Password & PIN Manager',
+    title: 'Pass-Vault',
+    tagline: 'Zero-knowledge password & PIN manager',
     category: 'Security • Full-Stack PWA & Native Android APK',
     summary:
       'A zero-knowledge personal vault for passwords, PINs, cards, and recovery notes featuring client-side Argon2id + AES-256-GCM encryption, offline-first IndexedDB delta sync via Supabase, and a signed Android APK with native Fingerprint & Face Unlock.',
@@ -51,13 +52,12 @@ export const PROJECTS: Project[] = [
         'Keeping all cryptographic operations strictly in-memory on the client (Argon2id/PBKDF2 KDF, HKDF subkey splitting, VEK wrapping, and AES-256-GCM with AAD binding) while supporting 5-strike PIN wipe protection, offline-first Dexie delta sync, and native Android BiometricPrompt + AndroidKeyStore hardware encryption.',
       outcome:
         'Shipped a cross-platform password and PIN manager across desktop/mobile web (with collapsible/resizable 3-pane layout), a signed native Android APK with in-app update checks and biometric unlock, and a Manifest V3 browser extension.',
-      aiWorkflowNote:
-        'Used AI-assisted engineering for rapid monorepo scaffolding, native Java BiometricPrompt bridging, and iterative mobile UX refinement while owning the zero-knowledge threat model, crypto invariants, and release pipeline.',
     },
   },
   {
     id: 'meru-art-studio',
-    title: 'Meru Art — Commission Studio & Client Workspace',
+    title: 'Meru Art Studio',
+    tagline: 'Commission storefront & client workspace',
     category: 'Full-Stack • Client Workspace & Creative UI',
     summary:
       'A production full-stack illustration storefront, live USD/PHP commission pricing calculator, availability queue calendar, and scam-protected client workspace with OAuth & PostgreSQL Row-Level Security.',
@@ -83,14 +83,13 @@ export const PROJECTS: Project[] = [
       challenges:
         'Enforcing strict client vs. artist data isolation using PostgreSQL RLS policies while keeping the public queue view anonymized and accessible to unauthenticated visitors. Engineered a multi-step currency conversion and add-on pricing engine, plus an automated asset blur-up system for zero layout shift.',
       outcome:
-        'Shipped a production full-stack platform featuring a 3-step slide-over order drawer with dynamic USD/PHP calculations, an availability calendar, client WIP tracking vaults, and an artist backoffice control panel.',
-      aiWorkflowNote:
-        'Leveraged AI-assisted workflows for rapid schema prototyping, complex pricing state validation, and UI polishing while maintaining full control over the architecture, security models, and design system.',
+        'Shipped a full-stack platform I use for my own commissions: a 3-step order drawer with live USD/PHP pricing, an availability calendar, client WIP tracking vaults, and an artist back-office panel.',
     },
   },
   {
     id: 'pokedex-lens',
-    title: 'Pokédex Web App',
+    title: 'Pokédex Lens',
+    tagline: 'Identify Pokémon from a photo',
     category: 'API Integration • Visual Recognition UI',
     summary:
       'An interactive Pokédex web application combining PokéAPI data with SerpAPI Google Lens visual recognition to identify Pokémon directly from uploaded or captured images.',
@@ -108,13 +107,12 @@ export const PROJECTS: Project[] = [
         'Bridging unstructured visual search matches from SerpAPI (Google Lens) with strict PokéAPI species names required normalizing strings, filtering noisy matches, and handling loading/error states gracefully so the UI stays responsive.',
       outcome:
         'Delivered a fast, mobile-friendly web app where users can both browse/search the classic Pokédex and identify Pokémon from images, complete with clean stat visualizations.',
-      aiWorkflowNote:
-        'Built using AI-assisted workflows for rapid prototyping of API response parsing while owning the UI architecture, state flow, edge-case debugging, and deployment.',
     },
   },
   {
     id: 'mirusync',
-    title: 'MiruSync | Dual-Platform Anime & Manga Tracker',
+    title: 'MiruSync',
+    tagline: 'One tracker for MyAnimeList & AniList',
     category: 'Full-Stack • Monorepo, Cross-Platform PWA & Native Android APK',
     summary:
       'A cross-platform media tracker connecting to MyAnimeList and AniList via OAuth2 + PKCE. Features offline-first IndexedDB delta sync (Dexie), live settings and notifications sync via Supabase Realtime, release calendar with .ics export, and an automated Android APK release pipeline.',
@@ -144,14 +142,13 @@ export const PROJECTS: Project[] = [
       challenges:
         'Abstracting vastly different schema structures between AniList (GraphQL) and MyAnimeList (OAuth2 PKCE + REST) into a single unified MediaProvider interface, and designing an offline write queue that guarantees safe reconciliation once connection is restored.',
       outcome:
-        'Deployed a blazing-fast responsive web app on Vercel and built a native Android APK with live episode push notifications, airing calendar, and real-time settings synchronization.',
-      aiWorkflowNote:
-        'Utilized AI-assisted engineering for rapid boilerplate generation across monorepo packages, GraphQL query schema definition, and complex regex/data-mapping rules while personally owning architecture, security, state management, and native bridge integration.',
+        'Deployed a responsive web app on Vercel and a native Android APK with live episode push notifications, an airing calendar, and real-time settings sync across devices.',
     },
   },
   {
     id: 'lovey-games',
-    title: "Lovey Game | Cartoon Cat Couple's Arcade",
+    title: 'Lovey Game',
+    tagline: "Real-time couple's arcade in under 45 KB",
     category: 'Mini Side Project • Real-Time Multiplayer & Android APK',
     summary:
       'A cozy real-time multiplayer couple’s arcade featuring Traditional Filipino Dama, Seeded Snakes & Ladders, Cat Uno, and Doodle Clash — engineered with Preact, inline SVG vectors, <45 KB gzipped JS, Supabase Realtime + PostgreSQL state recovery, and a lightweight signed Android APK.',
@@ -178,17 +175,6 @@ export const PROJECTS: Project[] = [
         'Keeping the entire gzipped JS bundle under 45 KB and DOM node count under 400 with compositor-only animations so both a 2018 Samsung Galaxy J2 Pro (60 Hz) and a modern 120 Hz Poco X7 Pro run smoothly without scrollbars or frame drops.',
       outcome:
         'Shipped a 4-game real-time multiplayer web arcade on Vercel and a compact, self-updating Android APK with custom Cartoon Cat avatars, floating stickers, and instant match rejoin.',
-      aiWorkflowNote:
-        'Used AI-assisted engineering for rapid SVG avatar variants, layout tuning across 360×640 viewports, and Capacitor release automation while owning the deterministic game engines, realtime sync protocol, and performance budgets.',
     },
-  },
-  {
-    id: 'school-mis-mockup',
-    title: 'Sample School MIS — Academic & Student Portal',
-    category: 'Full-Stack • Education MIS & Role-Based Dashboard',
-    summary:
-      'A clean Management Information System (MIS) mockup for a sample school featuring student enrollment, class schedules, attendance logs, grade encoding, and role-based Registrar, Faculty, and Student dashboards.',
-    techStack: ['TypeScript', 'React', 'Tailwind CSS', 'Supabase', 'PostgreSQL', 'Vite'],
-    status: 'in-progress',
   },
 ]

@@ -54,18 +54,25 @@ function PassVaultSignInPreview({ isActive }: { isActive: boolean }) {
   return (
     <div className="relative h-full w-full select-none overflow-hidden bg-[#09090B]">
       <div className="relative flex h-[200%] w-[200%] origin-top-left scale-50 items-center justify-center px-6 py-8 text-[#F8FAFC]">
+        {/* Only mount the visible GIF and the next one (for a smooth crossfade) instead of all 8 at once */}
         {isActive &&
-          PASS_VAULT_SIGNIN_GIFS.map((src, idx) => (
-            <img
-              key={src}
-              src={src}
-              alt=""
-              aria-hidden="true"
-              className={`pointer-events-none absolute inset-0 h-full w-full object-cover scale-105 transition-opacity duration-700 ${
-                idx === gifIdx ? 'opacity-75' : 'opacity-0'
-              }`}
-            />
-          ))}
+          PASS_VAULT_SIGNIN_GIFS.map((src, idx) => {
+            const isCurrent = idx === gifIdx
+            const isNext = idx === (gifIdx + 1) % PASS_VAULT_SIGNIN_GIFS.length
+            if (!isCurrent && !isNext) return null
+            return (
+              <img
+                key={src}
+                src={src}
+                alt=""
+                aria-hidden="true"
+                decoding="async"
+                className={`pointer-events-none absolute inset-0 h-full w-full object-cover scale-105 transition-opacity duration-700 ${
+                  isCurrent ? 'opacity-75' : 'opacity-0'
+                }`}
+              />
+            )
+          })}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#09090b]/45 via-[#120d1f]/35 to-[#09090b]/60"
@@ -155,67 +162,6 @@ function ProjectPreviewFrame({ project }: { project: Project }) {
         draggable={false}
         className="h-full w-full object-cover object-top"
       />
-    )
-  }
-
-  if (project.id === 'school-mis-mockup') {
-    return (
-      <div className="flex h-full w-full flex-col justify-between bg-bg/90 p-5 text-text sm:p-6">
-        <div className="flex items-center justify-between border-b border-border pb-3">
-          <div>
-            <p className="font-mono text-[10px] uppercase tracking-wider text-accent">
-              Concept Mockup · School MIS
-            </p>
-            <h4 className="mt-0.5 text-sm font-bold sm:text-base">
-              Academic &amp; Student Information System
-            </h4>
-          </div>
-          <span className="rounded-full border border-border bg-surface px-2.5 py-0.5 text-[10px] font-medium text-muted">
-            In Progress
-          </span>
-        </div>
-
-        <div className="my-auto grid grid-cols-3 gap-2.5 py-3">
-          <div className="rounded-xl border border-border bg-surface p-3">
-            <p className="text-[10px] text-muted">Enrolled Students</p>
-            <p className="mt-1 text-base font-bold text-text sm:text-lg">1,248</p>
-            <p className="mt-0.5 text-[10px] text-emerald-600 dark:text-emerald-400">
-              AY 2026–2027
-            </p>
-          </div>
-          <div className="rounded-xl border border-border bg-surface p-3">
-            <p className="text-[10px] text-muted">Active Sections</p>
-            <p className="mt-1 text-base font-bold text-text sm:text-lg">36</p>
-            <p className="mt-0.5 text-[10px] text-accent">Registrar &amp; Faculty</p>
-          </div>
-          <div className="rounded-xl border border-border bg-surface p-3">
-            <p className="text-[10px] text-muted">Attendance Rate</p>
-            <p className="mt-1 text-base font-bold text-text sm:text-lg">96.4%</p>
-            <p className="mt-0.5 text-[10px] text-muted">Daily Logs</p>
-          </div>
-        </div>
-
-        <div className="rounded-xl border border-border bg-surface p-3">
-          <div className="flex items-center justify-between border-b border-border/70 pb-1.5 text-[10px] font-semibold text-muted">
-            <span>Planned Modules</span>
-            <span>Role-Based Access (RLS)</span>
-          </div>
-          <div className="mt-2 flex flex-wrap gap-1.5 text-[10px]">
-            <span className="rounded-md border border-border bg-bg px-2 py-0.5">
-              Student Enrollment
-            </span>
-            <span className="rounded-md border border-border bg-bg px-2 py-0.5">
-              Grade Encoding
-            </span>
-            <span className="rounded-md border border-border bg-bg px-2 py-0.5">
-              Class Schedules
-            </span>
-            <span className="rounded-md border border-border bg-bg px-2 py-0.5">
-              Attendance &amp; Reports
-            </span>
-          </div>
-        </div>
-      </div>
     )
   }
 
@@ -340,8 +286,9 @@ export function Projects() {
           <h3 className="mt-1.5 text-lg font-bold tracking-tight text-text sm:text-2xl">
             {activeProject.title}
           </h3>
+          <p className="mt-0.5 text-sm font-medium text-text/80">{activeProject.tagline}</p>
 
-          <p className="mt-2 text-xs leading-relaxed text-muted sm:mt-2.5 sm:text-sm">
+          <p className="mt-2 text-sm leading-relaxed text-muted sm:mt-2.5">
             {activeProject.summary}
           </p>
 
@@ -574,6 +521,7 @@ export function Projects() {
                 >
                   {selectedProject.title}
                 </h3>
+                <p className="mt-0.5 text-sm text-muted">{selectedProject.tagline}</p>
               </div>
 
               <button
@@ -585,7 +533,7 @@ export function Projects() {
               </button>
             </div>
 
-            <div className="mt-5 space-y-4 text-xs leading-relaxed sm:mt-6 sm:space-y-5 sm:text-sm">
+            <div className="mt-5 space-y-4 text-sm leading-relaxed sm:mt-6 sm:space-y-5">
               <div>
                 <h4 className="text-xs font-semibold uppercase tracking-wider text-text">
                   The Problem
@@ -619,15 +567,6 @@ export function Projects() {
                 </h4>
                 <p className="mt-1.5 text-muted">
                   {selectedProject.caseStudy.outcome}
-                </p>
-              </div>
-
-              <div className="border-t border-border pt-4">
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-text">
-                  Development Workflow
-                </h4>
-                <p className="mt-1 text-xs leading-relaxed text-muted">
-                  {selectedProject.caseStudy.aiWorkflowNote}
                 </p>
               </div>
             </div>

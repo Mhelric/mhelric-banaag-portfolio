@@ -1,9 +1,9 @@
 import { BinaryPortrait } from './BinaryPortrait'
 
 const HIGHLIGHTS = [
-  { label: 'Education', value: 'BS Computer Science · CvSU' },
-  { label: 'Core Web & Workflow', value: 'HTML, CSS, JavaScript & AI Tools' },
-  { label: 'Creative Background', value: 'TopDeck Studio & 5 Years Freelance Art' },
+  { label: 'Shipped', value: '5 live apps · 3 Android APKs' },
+  { label: 'Stack', value: 'React · TypeScript · Supabase' },
+  { label: 'Art', value: 'TopDeck Studio · 5 years freelance' },
 ]
 
 export function Hero() {
@@ -17,22 +17,23 @@ export function Hero() {
         {/* Left Column: Text & CTAs */}
         <div className="self-center pb-2 lg:col-span-7 lg:pb-8">
           <p className="text-xs font-medium tracking-wide text-accent sm:text-sm">
-            Illustrator at TopDeck Studio · Open to Developer Roles
+            Front-End Developer &amp; Illustrator · Open to Developer Roles
           </p>
 
           <h1
             id="hero-heading"
             className="mt-2.5 text-[clamp(1.65rem,min(4.5vw,5.6svh),3.25rem)] font-bold leading-[1.08] tracking-tight text-text sm:mt-4"
           >
-            Building modern web apps with{' '}
-            <span className="text-accent">AI-assisted workflows</span> and an artist&apos;s eye.
+            I design, draw, and <span className="text-accent">ship</span> web apps people
+            enjoy using.
           </h1>
 
-          <p className="mt-2.5 max-w-2xl text-xs leading-relaxed text-muted sm:mt-4 sm:text-[clamp(0.875rem,1.9svh,1.125rem)]">
-            Hi, I&apos;m <strong className="font-semibold text-text">Mhelric Banaag</strong>—a
-            Computer Science graduate proficient in{' '}
-            <span className="text-text">HTML, CSS, JavaScript, and modern AI development tools</span>,
-            backed by five years of commercial digital illustration and UI design experience.
+          <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-muted sm:mt-4 sm:text-[clamp(0.875rem,1.9svh,1.125rem)]">
+            Hi, I&apos;m <strong className="font-semibold text-text">Mhelric Banaag</strong>, a
+            Computer Science graduate who builds{' '}
+            <span className="text-text">React &amp; TypeScript apps on Supabase</span>, from
+            zero-knowledge vaults to real-time multiplayer games. I&apos;m also a commercial
+            illustrator at TopDeck Studio, so the UI gets the same care as the code.
           </p>
 
           <div className="mt-4 flex flex-wrap items-center gap-2.5 sm:mt-6 sm:gap-4">

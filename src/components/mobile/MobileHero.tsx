@@ -3,9 +3,9 @@ interface MobileHeroProps {
 }
 
 const HIGHLIGHTS = [
-  { label: 'Degree', value: 'BSCS · CvSU' },
-  { label: 'Focus', value: 'Web & AI Dev' },
-  { label: 'Studio', value: 'TopDeck · 5y Art' },
+  { label: 'Shipped', value: '5 Live Apps' },
+  { label: 'Stack', value: 'React · TS' },
+  { label: 'Art', value: 'TopDeck · 5y' },
 ]
 
 export function MobileHero({ onExploreProjects }: MobileHeroProps) {
@@ -23,7 +23,7 @@ export function MobileHero({ onExploreProjects }: MobileHeroProps) {
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
           </span>
-          <span>TopDeck Illustrator · Open to Dev Roles</span>
+          <span>Developer &amp; Illustrator · Open to Roles</span>
         </span>
       </div>
 
@@ -47,7 +47,7 @@ export function MobileHero({ onExploreProjects }: MobileHeroProps) {
 
         {/* Playful Floating Micro-Badges */}
         <span className="pointer-events-none absolute top-7 left-3 z-20 rounded-xl border border-border bg-surface/90 px-2.5 py-1 font-mono text-[10px] font-semibold text-text shadow-md backdrop-blur-md animate-[floatSlow_4.6s_ease-in-out_infinite] dark:border-white/12 dark:bg-[#161820]/90">
-          React · TS · AI
+          React · TS · Supabase
         </span>
 
         <span className="pointer-events-none absolute right-3 bottom-12 z-20 rounded-xl border border-accent/40 bg-accent/15 px-2.5 py-1 font-mono text-[10px] font-semibold text-accent shadow-md backdrop-blur-md animate-[floatSlow_5.4s_ease-in-out_0.8s_infinite]">
@@ -90,16 +90,15 @@ export function MobileHero({ onExploreProjects }: MobileHeroProps) {
           id="mobile-hero-heading"
           className="text-[clamp(1.4rem,6.2vw,1.9rem)] font-bold leading-[1.1] tracking-tight text-text"
         >
-          Building modern web apps with{' '}
-          <span className="text-accent">AI-assisted workflows</span> &amp; an
-          artist&apos;s eye.
+          I design, draw, and <span className="text-accent">ship</span> web apps
+          people enjoy using.
         </h1>
 
-        <p className="mt-2 text-[12.5px] leading-relaxed text-muted">
-          Hi, I&apos;m <strong className="font-semibold text-text">Mhelric Banaag</strong> — a
-          Computer Science graduate proficient in{' '}
-          <span className="text-text">HTML, CSS, JavaScript, and modern AI dev tools</span>,
-          backed by five years of commercial illustration and UI design.
+        <p className="mt-2 text-[13px] leading-relaxed text-muted">
+          Hi, I&apos;m <strong className="font-semibold text-text">Mhelric Banaag</strong>, a
+          CS graduate building{' '}
+          <span className="text-text">React &amp; TypeScript apps on Supabase</span>, and a
+          commercial illustrator at TopDeck Studio.
         </p>
 
         {/* Primary Action Buttons */}

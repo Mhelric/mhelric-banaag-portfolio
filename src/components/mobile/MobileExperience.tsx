@@ -2,84 +2,14 @@ import { useState } from 'react'
 import { CERTIFICATIONS, type Certification } from '../../data/certifications'
 import { GitHubActivity } from '../GitHubActivity'
 import { MobileBottomSheet } from './MobileBottomSheet'
+import { EXPERIENCE_ITEMS as CAREER_ITEMS, type ExperienceItem } from '../../data/experience'
 
 type ExpTab = 'career' | 'certs' | 'github'
 
-const CAREER_ITEMS = [
-  {
-    id: 'topdeck-studio',
-    role: 'Illustrator',
-    organization: 'TopDeck Studio',
-    period: 'Jan 2026 — Present',
-    location: 'Limassol, Cyprus · Remote',
-    type: 'Contract',
-    current: true,
-    highlights: [
-      'Design and illustrate commercial character and creature assets tailored to international studio briefs and production pipelines.',
-      'Collaborate remotely across time zones, delivering high-resolution artwork on schedule through structured review milestones.',
-    ],
-    tags: ['Character & Creature Design', 'Digital Art', 'Studio Pipeline', 'Remote Collaboration'],
-  },
-  {
-    id: 'incub8-space-intern',
-    role: 'Back End Developer Intern',
-    organization: 'Incub8 Space',
-    period: 'Jul 2025 — Aug 2025',
-    location: 'Kawit, Cavite · Hybrid',
-    type: 'Internship',
-    current: false,
-    highlights: [
-      'Engineered and maintained backend services, relational database schemas, and authentication flows using Supabase and PostgreSQL.',
-      'Collaborated in a hybrid engineering environment to connect backend data layers with frontend web interfaces.',
-    ],
-    tags: ['Supabase', 'PostgreSQL', 'Backend Development', 'Database Design', 'REST APIs'],
-  },
-  {
-    id: 'meru-art-freelance',
-    role: 'Freelance Digital Artist',
-    organization: 'meru_art',
-    period: 'Apr 2022 — Present',
-    location: 'Philippines · Remote',
-    type: 'Self-Employed',
-    current: true,
-    highlights: [
-      'Over 4.5 years delivering commissioned character designs, reference sheets, D&D portraits, and promotional illustrations.',
-      'Manage full client lifecycle including project scoping, pricing tiers, staged sketch/color approvals, and final asset delivery.',
-    ],
-    tags: ['Commissioned Art', 'Digital Art', 'Client Communication', 'Project Management'],
-  },
-  {
-    id: 'cvsu-bscs',
-    role: 'BS in Computer Science',
-    organization: 'Cavite State University – Cavite City Campus',
-    period: 'Aug 2022 — Sep 2026',
-    location: 'Cavite City, Philippines',
-    type: 'Education',
-    current: false,
-    highlights: [
-      'Completed Bachelor of Science in Computer Science focusing on software engineering, relational databases, web application architecture, and algorithms.',
-    ],
-    tags: ['Computer Science', 'Software Engineering', 'Web Development', 'Data Structures'],
-  },
-  {
-    id: 'mcdonalds-crew',
-    role: 'Service Crew',
-    organization: "McDonald's (087 Cavite City)",
-    period: 'Feb 2025 — Present',
-    location: 'Cavite City · On-site',
-    type: 'Part-Time',
-    current: true,
-    highlights: [
-      'Deliver fast, accurate customer service and team coordination in a high-pressure environment while balancing university studies and remote creative contracts.',
-      'Previously served as Part-Time Service Crew at Chowking (Kawit, Cavite · Aug 2022 – Nov 2022), maintaining strict quality and operational standards during peak hours.',
-    ],
-    tags: ['Customer Service', 'Team Collaboration', 'Operations', 'Time Management'],
-  },
-]
 
 export function MobileExperience() {
   const [activeTab, setActiveTab] = useState<ExpTab>('career')
-  const [selectedCareer, setSelectedCareer] = useState<(typeof CAREER_ITEMS)[number] | null>(null)
+  const [selectedCareer, setSelectedCareer] = useState<ExperienceItem | null>(null)
   const [selectedCert, setSelectedCert] = useState<Certification | null>(null)
 
   return (

@@ -64,9 +64,7 @@ function MobileProjectPreview({ project }: { project: Project }) {
         IN PROGRESS
       </span>
       <p className="mt-2 text-sm font-bold text-text">{project.title}</p>
-      <p className="mt-1 text-[11px] text-muted">
-        Registrar · Faculty · Student Portals
-      </p>
+      <p className="mt-1 text-[11px] text-muted">{project.tagline}</p>
     </div>
   )
 }
@@ -177,7 +175,10 @@ export function MobileProjects() {
                   <h3 className="mt-0.5 truncate text-base font-bold tracking-tight text-text">
                     {project.title}
                   </h3>
-                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted">
+                  <p className="truncate text-xs font-medium text-text/80">
+                    {project.tagline}
+                  </p>
+                  <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-muted">
                     {project.summary}
                   </p>
 
@@ -276,7 +277,7 @@ export function MobileProjects() {
         subtitle={selectedProject?.category}
       >
         {selectedProject && (
-          <div className="space-y-4 text-xs leading-relaxed">
+          <div className="space-y-4 text-[13px] leading-relaxed">
             <p className="text-muted">{selectedProject.summary}</p>
 
             {/* Full Tech Stack */}

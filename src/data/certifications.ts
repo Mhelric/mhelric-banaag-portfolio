@@ -28,20 +28,6 @@ export const CERTIFICATIONS: Certification[] = [
     tags: ['Backend Development', 'Internship Excellence', 'Supabase & PostgreSQL'],
   },
   {
-    id: 'mcdo-perfect-attendance',
-    title: 'Certificate of Perfect Attendance',
-    issuer: "McDonald's Cavite City",
-    date: 'December 23, 2025',
-    location: 'Caridad, Cavite City',
-    signatory: 'Dovie Nina Hernandez (People Dept. Manager) & Erick Gonzales (Restaurant GM)',
-    description:
-      'Recognized for maintaining perfect attendance from Dec 1–15, demonstrating reliability and responsibility at McDonald’s Cavite City — J. Felipe Blvd.',
-    imageUrl: '/certificates/mcdo-perfect-attendance.webp',
-    thumbUrl: '/certificates/mcdo-perfect-attendance-thumb.webp',
-    pdfUrl: '/certificates/mcdo-perfect-attendance.pdf',
-    tags: ['Workplace Reliability', 'Punctuality', 'Service Operations'],
-  },
-  {
     id: 'bec-academic-excellence',
     title: 'Academic Excellence Award — With Honors',
     issuer: 'Batangas Eastern Colleges',
