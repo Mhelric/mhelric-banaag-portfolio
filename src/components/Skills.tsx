@@ -1,8 +1,10 @@
 import { SKILL_GROUPS } from '../data/skills'
 import { Reveal } from './Reveal'
 import { ToolsMarquee } from './ToolsMarquee'
+import { useSpotlight } from '../hooks/usePointerFx'
 
 export function Skills() {
+  const spotlight = useSpotlight<HTMLDivElement>()
   return (
     <section
       id="skills"
@@ -27,10 +29,10 @@ export function Skills() {
       </Reveal>
 
       {/* Modern 2x2 Bento Grid */}
-      <div className="mt-2.5 grid grid-cols-1 gap-2 sm:mt-3 sm:gap-2.5 md:grid-cols-2 lg:gap-3">
+      <div {...spotlight} className="mt-2.5 grid grid-cols-1 gap-2 sm:mt-3 sm:gap-2.5 md:grid-cols-2 lg:gap-3">
         {SKILL_GROUPS.map((group, idx) => (
           <Reveal key={group.title} delayMs={idx * 90}>
-            <div className="group flex h-full flex-col justify-between rounded-xl border border-border bg-surface/85 p-2.5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:bg-surface sm:p-3 xl:rounded-2xl xl:p-4 dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)]">
+            <div className="spot group flex h-full flex-col justify-between rounded-xl border border-border bg-surface/85 p-2.5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:bg-surface sm:p-3 xl:rounded-2xl xl:p-4 dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)]">
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="text-sm font-bold text-text sm:text-[15px] xl:text-base">

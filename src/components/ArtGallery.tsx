@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useDialogFocus } from '../hooks/useDialogFocus'
 import { ARTWORKS } from '../data/artworks'
+import { useTilt } from '../hooks/usePointerFx'
 
 const MERU_ART_STUDIO_URL = 'https://meru-art-studio.vercel.app/'
 const ARTSTATION_URL = 'https://meru_art.artstation.com/projects'
@@ -40,6 +41,7 @@ const WORKFLOW_STEPS = [
 ]
 
 export function ArtGallery() {
+  const tilt = useTilt<HTMLButtonElement>()
   const sectionRef = useRef<HTMLElement | null>(null)
   const [isInView, setIsInView] = useState(true)
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
@@ -182,7 +184,8 @@ export function ArtGallery() {
                   key={`${art.id}-${idx}`}
                   type="button"
                   onClick={() => setActiveIndex(realIndex)}
-                  className="group relative mx-2.5 h-[16rem] w-48 shrink-0 overflow-hidden rounded-xl border border-border bg-surface text-left transition-all duration-300 hover:scale-95 hover:border-accent/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:mx-3.5 sm:h-[20rem] sm:w-56 md:w-60"
+                  {...tilt}
+                  className="group relative mx-2.5 h-[16rem] w-48 shrink-0 overflow-hidden rounded-xl border border-border bg-surface text-left transition-colors duration-300 hover:border-accent/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:mx-3.5 sm:h-[20rem] sm:w-56 md:w-60"
                 >
                   <img
                     src={art.thumbSrc}

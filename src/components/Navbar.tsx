@@ -214,6 +214,8 @@ export function Navbar() {
     })()
   }
 
+  const [scrolled, setScrolled] = useState(false)
+
   useEffect(() => {
     let rafId = 0
 
@@ -240,6 +242,7 @@ export function Navbar() {
       }
 
       setActiveId((prev) => (prev === currentSection ? prev : currentSection))
+      setScrolled(window.scrollY > 48)
     }
 
     const handleScroll = () => {
@@ -257,7 +260,7 @@ export function Navbar() {
   }, [])
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-3 z-50 flex items-center justify-center gap-2 px-3 sm:top-4 sm:gap-2.5">
+    <header className={`pointer-events-none fixed inset-x-0 top-3 z-50 flex origin-top items-center justify-center gap-2 px-3 transition-transform duration-300 ease-out sm:top-4 sm:gap-2.5 ${scrolled ? 'scale-[0.92]' : ''}`}>
         <nav
           aria-label="Main navigation"
           className="pointer-events-auto flex items-center gap-1 rounded-full border border-border bg-surface/85 p-1.5 shadow-[0_14px_34px_rgba(15,23,42,0.1)] backdrop-blur-md sm:gap-1.5 sm:px-2.5 dark:border-white/12 dark:bg-[#111216]/80 dark:shadow-[0_14px_40px_rgba(0,0,0,0.65),inset_0_1px_0_0_rgba(255,255,255,0.12)]"

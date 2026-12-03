@@ -1,4 +1,5 @@
 import { BinaryPortrait } from './BinaryPortrait'
+import { useMagnetic } from '../hooks/usePointerFx'
 
 const HIGHLIGHTS = [
   { label: 'Shipped', value: '5 live apps · 3 Android APKs' },
@@ -7,6 +8,7 @@ const HIGHLIGHTS = [
 ]
 
 export function Hero() {
+  const magnetic = useMagnetic<HTMLAnchorElement>()
   return (
     <section
       id="hero"
@@ -39,6 +41,7 @@ export function Hero() {
           <div className="mt-4 flex flex-wrap items-center gap-2.5 sm:mt-6 sm:gap-4">
             <a
               href="#projects"
+              {...magnetic}
               className="inline-flex flex-1 items-center justify-center rounded-lg bg-accent-solid px-5 py-2.5 text-xs font-medium text-white transition-opacity hover:opacity-90 sm:flex-initial sm:text-sm"
             >
               View Projects

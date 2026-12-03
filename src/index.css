@@ -367,3 +367,14 @@ body::before {
   .mobile-deck .text-2xl { font-size: 32px; }
   .mobile-deck #mobile-hero-heading { font-size: 2.75rem; }
 }
+
+/* Smooth in-page scrolling (anchor links, back to top) */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* Cursor spotlight cards: a soft glow and a lit border follow the mouse across the group */
+.spot { position: relative; isolation: isolate; }
+.spot::before, .spot::after { content: ""; position: absolute; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 300ms ease; }
+.spot::before { inset: 0; z-index: -1; background: radial-gradient(320px circle at var(--mx, -999px) var(--my, -999px), rgb(79 140 255 / 0.18), transparent 65%); }
+.spot::after { inset: -1px; padding: 1px; background: radial-gradient(260px circle at var(--mx, -999px) var(--my, -999px), rgb(79 140 255 / 0.95), transparent 65%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+@media (hover: hover) and (pointer: fine) { :has(> * > .spot):hover .spot::before, :has(> * > .spot):hover .spot::after, :has(> .spot):hover .spot::before, :has(> .spot):hover .spot::after { opacity: 1; } }

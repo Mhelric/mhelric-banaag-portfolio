@@ -5,9 +5,11 @@ import { CertificationCoverflow } from './CertificationCoverflow'
 import { GitHubActivity } from './GitHubActivity'
 import { Reveal } from './Reveal'
 import { EXPERIENCE_ITEMS } from '../data/experience'
+import { useSpotlight } from '../hooks/usePointerFx'
 
 
 export function Experience() {
+  const spotlight = useSpotlight<HTMLDivElement>()
   const [selectedCert, setSelectedCert] = useState<Certification | null>(null)
 
   useEffect(() => {
@@ -49,10 +51,10 @@ export function Experience() {
 
       {/* Modern Gradient Timeline Track */}
       <div className="relative mt-8 pl-6 before:absolute before:top-2 before:bottom-2 before:left-0 before:w-px before:bg-gradient-to-b before:from-accent before:via-border before:to-transparent sm:mt-10 sm:pl-8">
-        <div className="space-y-4 sm:space-y-5">
+        <div {...spotlight} className="space-y-4 sm:space-y-5">
           {EXPERIENCE_ITEMS.map((item, index) => (
             <Reveal key={item.id} delayMs={index * 80}>
-              <article className="group relative rounded-2xl border border-border bg-surface/80 p-5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)] transition-all duration-300 hover:border-accent/40 hover:bg-surface sm:p-6">
+              <article className="spot group relative rounded-2xl border border-border bg-surface/80 p-5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)] transition-all duration-300 hover:border-accent/40 hover:bg-surface sm:p-6">
                 {/* Timeline Node */}
                 <span
                   aria-hidden="true"
