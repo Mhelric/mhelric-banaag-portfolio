@@ -27,32 +27,22 @@ export function MobileHero({ onExploreProjects }: MobileHeroProps) {
         </span>
       </div>
 
-      {/* Playful Architectural Portrait Stage */}
-      <div className="relative mx-auto w-full max-w-[360px] md:max-w-[440px] min-h-[170px] max-h-[40svh] flex-1 overflow-hidden rounded-3xl border border-border/80 bg-surface/40 dark:border-white/10 dark:bg-[#111216]/55">
-        {/* Subtle Architectural Corner Ticks */}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute top-3 left-3 h-3 w-3 border-t-2 border-l-2 border-accent/60"
-        />
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute top-3 right-3 h-3 w-3 border-t-2 border-r-2 border-accent/60"
-        />
-
-        {/* Playful Floating Micro-Badges */}
-        <span className="pointer-events-none absolute top-7 left-3 z-20 rounded-xl border border-border bg-surface/90 px-2 py-1 font-mono text-[9px] font-semibold text-text shadow-md backdrop-blur-md animate-[floatSlow_4.6s_ease-in-out_infinite] dark:border-white/12 dark:bg-[#161820]/90">
+      {/* Free-standing portrait: no frame, the cutout stands on the page and fades into it */}
+      <div className="relative mx-auto w-full max-w-[360px] md:max-w-[440px] min-h-[170px] max-h-[40svh] flex-1">
+        {/* Floating micro-badges */}
+        <span className="pointer-events-none absolute top-[12%] left-0 z-20 rounded-xl border border-border bg-surface/90 px-2 py-1 font-mono text-[9px] font-semibold text-text shadow-md backdrop-blur-md animate-[floatSlow_4.6s_ease-in-out_infinite] dark:border-white/12 dark:bg-[#161820]/90">
           React · TS · Supabase
         </span>
 
-        <span className="pointer-events-none absolute right-3 bottom-12 z-20 rounded-xl border border-accent/40 bg-accent/15 px-2.5 py-1 font-mono text-[10px] font-semibold text-accent shadow-md backdrop-blur-md animate-[floatSlow_5.4s_ease-in-out_0.8s_infinite]">
+        <span className="pointer-events-none absolute top-[45%] right-0 z-20 rounded-xl border border-accent/40 bg-accent/15 px-2.5 py-1 font-mono text-[10px] font-semibold text-accent shadow-md backdrop-blur-md animate-[floatSlow_5.4s_ease-in-out_0.8s_infinite]">
           5+ yrs Art
         </span>
 
-        <span className="pointer-events-none absolute bottom-4 left-3 z-20 rounded-xl border border-border bg-surface/90 px-2.5 py-1 font-mono text-[10px] font-medium text-muted shadow-md backdrop-blur-md animate-[floatSlow_5s_ease-in-out_0.4s_infinite] dark:border-white/12 dark:bg-[#161820]/90">
+        <span className="pointer-events-none absolute bottom-[12%] left-2 z-20 rounded-xl border border-border bg-surface/90 px-2.5 py-1 font-mono text-[10px] font-medium text-muted shadow-md backdrop-blur-md animate-[floatSlow_5s_ease-in-out_0.4s_infinite] dark:border-white/12 dark:bg-[#161820]/90">
           Cavite, PH
         </span>
 
-        {/* Portrait cutout: drop-shadow traces the transparent silhouette, so the glow surrounds the whole figure */}
+        {/* drop-shadow traces the silhouette; clip-path trims the glow along the bottom edge */}
         <img
           src="/mhelric-profile.webp"
           alt="Mhelric Banaag portrait"
@@ -60,7 +50,7 @@ export function MobileHero({ onExploreProjects }: MobileHeroProps) {
           height={1167}
           decoding="async"
           fetchPriority="high"
-          className="absolute bottom-0 left-1/2 z-10 h-[94%] w-auto max-w-none -translate-x-1/2 object-contain object-bottom [filter:drop-shadow(0_0_6px_rgba(79,140,255,0.32))_drop-shadow(0_0_22px_rgba(79,140,255,0.16))] hidden dark:block"
+          className="absolute bottom-0 left-1/2 z-10 h-full w-auto max-w-none -translate-x-1/2 object-contain object-bottom [clip-path:inset(-48px_-48px_0_-48px)] [filter:drop-shadow(0_0_6px_rgba(79,140,255,0.32))_drop-shadow(0_0_22px_rgba(79,140,255,0.16))] hidden dark:block"
         />
         <img
           src="/mhelric-profile-light.webp"
@@ -69,13 +59,13 @@ export function MobileHero({ onExploreProjects }: MobileHeroProps) {
           width={800}
           height={1167}
           decoding="async"
-          className="absolute bottom-0 left-1/2 z-10 h-[94%] w-auto max-w-none -translate-x-1/2 object-contain object-bottom [filter:drop-shadow(0_0_6px_rgba(37,99,235,0.22))_drop-shadow(0_0_22px_rgba(37,99,235,0.1))] block dark:hidden"
+          className="absolute bottom-0 left-1/2 z-10 h-full w-auto max-w-none -translate-x-1/2 object-contain object-bottom [clip-path:inset(-48px_-48px_0_-48px)] [filter:drop-shadow(0_0_6px_rgba(37,99,235,0.22))_drop-shadow(0_0_22px_rgba(37,99,235,0.1))] block dark:hidden"
         />
 
-        {/* Bottom stage fade */}
+        {/* Fade the bottom of the figure into the page */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-8 bg-gradient-to-t from-surface/95 to-transparent dark:from-[#111216]/95"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-[15] h-12 bg-gradient-to-t from-bg to-transparent"
         />
       </div>
 
