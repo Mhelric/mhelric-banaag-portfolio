@@ -378,3 +378,9 @@ body::before {
 .spot::after { inset: -1px; padding: 1px; background: radial-gradient(260px circle at var(--mx, -999px) var(--my, -999px), rgb(79 140 255 / 0.95), transparent 65%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
 @media (hover: hover) and (pointer: fine) { :has(> * > .spot):hover .spot::before, :has(> * > .spot):hover .spot::after, :has(> .spot):hover .spot::before, :has(> .spot):hover .spot::after { opacity: 1; } }
+
+/* Hand-drawn pen stroke under "ship": draws itself in, second pass follows */
+.sketch-stroke { stroke-dasharray: 1; stroke-dashoffset: 1; animation: sketch-draw 700ms cubic-bezier(0.65, 0, 0.35, 1) 900ms forwards; }
+.sketch-stroke-2 { animation-delay: 1350ms; animation-duration: 550ms; }
+@keyframes sketch-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .sketch-stroke { stroke-dashoffset: 0; animation: none; } }

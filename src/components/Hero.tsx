@@ -1,5 +1,6 @@
 import { BinaryPortrait } from './BinaryPortrait'
 import { useMagnetic } from '../hooks/usePointerFx'
+import { SketchUnderline } from './SketchUnderline'
 
 const HIGHLIGHTS = [
   { label: 'Shipped', value: '5 live apps · 3 Android APKs' },
@@ -26,7 +27,7 @@ export function Hero() {
             id="hero-heading"
             className="mt-2.5 text-[clamp(1.65rem,min(4.5vw,5.6svh),3.25rem)] font-bold leading-[1.08] tracking-tight text-text sm:mt-4"
           >
-            I design, draw, and <span className="text-accent">ship</span> web apps people
+            I design, draw, and <span className="relative inline-block text-accent">ship<SketchUnderline className="-bottom-[0.32em] h-[0.42em]" /></span> web apps people
             enjoy using.
           </h1>
 

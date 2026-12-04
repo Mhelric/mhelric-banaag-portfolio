@@ -1,3 +1,4 @@
+import { SketchUnderline } from '../SketchUnderline'
 interface MobileHeroProps {
   onExploreProjects: () => void
 }
@@ -48,11 +49,11 @@ export function MobileHero({ onExploreProjects }: MobileHeroProps) {
         <img
           src="/mhelric-drawn.svg"
           alt="Illustrated self-portrait of Mhelric Banaag holding a laptop and stylus"
-          width={875}
-          height={1780}
+          width={1540}
+          height={3141}
           decoding="async"
           fetchPriority="high"
-          className="absolute top-[4%] left-1/2 h-[182%] w-auto max-w-none -translate-x-1/2 object-contain object-top [filter:drop-shadow(0_0_12px_rgba(79,140,255,0.18))]"
+          className="absolute top-[4%] left-1/2 h-[182%] w-auto max-w-none -translate-x-1/2 object-contain object-top"
         />
         </div>
       </div>
@@ -63,7 +64,7 @@ export function MobileHero({ onExploreProjects }: MobileHeroProps) {
           id="mobile-hero-heading"
           className="text-[clamp(1.5rem,6.6vw,2rem)] font-bold leading-[1.15] tracking-tight text-text"
         >
-          I design, draw, and <span className="text-accent">ship</span> web apps
+          I design, draw, and <span className="relative inline-block text-accent">ship<SketchUnderline className="-bottom-[0.32em] h-[0.42em]" /></span> web apps
           people enjoy using.
         </h1>
 
