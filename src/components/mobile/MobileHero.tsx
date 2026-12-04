@@ -49,8 +49,8 @@ export function MobileHero({ onExploreProjects }: MobileHeroProps) {
         <img
           src="/mhelric-drawn.svg"
           alt="Illustrated self-portrait of Mhelric Banaag holding a laptop and stylus"
-          width={1540}
-          height={3141}
+          width={1744}
+          height={3570}
           decoding="async"
           fetchPriority="high"
           className="absolute top-[4%] left-1/2 h-[182%] w-auto max-w-none -translate-x-1/2 object-contain object-top"
