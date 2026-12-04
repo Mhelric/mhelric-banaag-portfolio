@@ -42,31 +42,19 @@ export function MobileHero({ onExploreProjects }: MobileHeroProps) {
           Cavite, PH
         </span>
 
-        {/* drop-shadow traces the silhouette; clip-path trims the glow along the bottom edge */}
+        {/* Self-portrait illustration (vector), cropped to half body: the image is ~1.8x the stage
+            height and anchored to the top, so the stage shows head to waist. */}
+        <div className="absolute inset-0 z-10 overflow-hidden [mask-image:linear-gradient(to_bottom,#000_78%,transparent)]">
         <img
-          src="/mhelric-profile.webp"
-          alt="Mhelric Banaag portrait"
-          width={800}
-          height={1167}
+          src="/mhelric-drawn.svg"
+          alt="Illustrated self-portrait of Mhelric Banaag holding a laptop and stylus"
+          width={875}
+          height={1780}
           decoding="async"
           fetchPriority="high"
-          className="absolute bottom-0 left-1/2 z-10 h-full w-auto max-w-none -translate-x-1/2 object-contain object-bottom [clip-path:inset(-48px_-48px_0_-48px)] [filter:drop-shadow(0_0_6px_rgba(79,140,255,0.32))_drop-shadow(0_0_22px_rgba(79,140,255,0.16))] hidden dark:block"
+          className="absolute top-[4%] left-1/2 h-[182%] w-auto max-w-none -translate-x-1/2 object-contain object-top [filter:drop-shadow(0_0_12px_rgba(79,140,255,0.18))]"
         />
-        <img
-          src="/mhelric-profile-light.webp"
-          loading="lazy"
-          alt="Mhelric Banaag portrait"
-          width={800}
-          height={1167}
-          decoding="async"
-          className="absolute bottom-0 left-1/2 z-10 h-full w-auto max-w-none -translate-x-1/2 object-contain object-bottom [clip-path:inset(-48px_-48px_0_-48px)] [filter:drop-shadow(0_0_6px_rgba(37,99,235,0.22))_drop-shadow(0_0_22px_rgba(37,99,235,0.1))] block dark:hidden"
-        />
-
-        {/* Fade the bottom of the figure into the page */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-[15] h-12 bg-gradient-to-t from-bg to-transparent"
-        />
+        </div>
       </div>
 
       {/* Uncut Editorial Copy, CTAs & Metadata */}
