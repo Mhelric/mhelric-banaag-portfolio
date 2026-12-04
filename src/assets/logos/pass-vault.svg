@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Pass-Vault logo">
+  <style>
+    .pv-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:pv-draw 1.1s cubic-bezier(.65,0,.35,1) forwards}
+    .pv-shackle{animation-delay:.15s;transform-origin:51px 40px}
+    .pv-shield{animation-delay:.35s}
+    .pv-key{opacity:0;transform-origin:48px 54px;animation:pv-pop .5s cubic-bezier(.34,1.56,.64,1) 1.2s forwards}
+    .pv-lock{animation:pv-click .35s ease-out 1.05s}
+    .pv-glow{opacity:.5;animation:pv-pulse 3.2s ease-in-out 1.6s infinite}
+    @keyframes pv-draw{to{stroke-dashoffset:0}}
+    @keyframes pv-pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+    @keyframes pv-click{50%{transform:translateY(2px)}}
+    @keyframes pv-pulse{50%{opacity:.9}}
+    @media (prefers-reduced-motion:reduce){.pv-draw{stroke-dashoffset:0;animation:none}.pv-key{opacity:1;animation:none}.pv-lock,.pv-glow{animation:none}}
+  </style>
+  <defs>
+    <linearGradient id="pv-g" x1="48" y1="16" x2="48" y2="80" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F0ABFC"/><stop offset=".38" stop-color="#D946EF"/><stop offset=".72" stop-color="#A855F7"/><stop offset="1" stop-color="#7C3AED"/>
+    </linearGradient>
+    <radialGradient id="pv-bg" cx="50%" cy="55%" r="55%"><stop offset="0" stop-color="#3b1561"/><stop offset="1" stop-color="#12081f"/></radialGradient>
+    <radialGradient id="pv-halo"><stop offset="0" stop-color="#A855F7" stop-opacity=".35"/><stop offset="1" stop-color="#A855F7" stop-opacity="0"/></radialGradient>
+    <linearGradient id="pv-g2" x1="256" y1="104" x2="256" y2="404" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F0ABFC"/><stop offset=".38" stop-color="#D946EF"/><stop offset=".72" stop-color="#A855F7"/><stop offset="1" stop-color="#7C3AED"/></linearGradient>
+    <filter id="pv-f" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="96" height="96" rx="24" fill="url(#pv-bg)"/>
+  <circle class="pv-glow" cx="48" cy="54" r="30" fill="url(#pv-halo)"/>
+  <g class="pv-lock" transform="translate(-3.2 -2.6) scale(.2)" filter="url(#pv-f)" stroke="url(#pv-g2)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path class="pv-draw pv-shackle" pathLength="1" d="M198 197V164C198 130 224 106 256 106C288 106 314 130 314 164V168" stroke-width="20"/>
+    <path class="pv-draw pv-shield" pathLength="1" d="M256 174C228 194 194 206 160 210C160 302 192 366 256 400C320 366 352 302 352 210C318 206 284 194 256 174Z" stroke-width="20"/>
+  </g>
+  <g class="pv-key" stroke="url(#pv-g)" fill="none" stroke-linecap="round" filter="url(#pv-f)">
+    <circle cx="48" cy="51.8" r="3.8" stroke-width="3.2"/><path d="M48 55.8V62.6" stroke-width="3.2"/>
+  </g>
+</svg>

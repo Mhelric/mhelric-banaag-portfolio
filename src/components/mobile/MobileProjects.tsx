@@ -1,3 +1,4 @@
+import { ProjectLogo } from '../ProjectLogo'
 import { useRef, useState } from 'react'
 import { PROJECTS, PROJECT_PREVIEWS, type Project } from '../../data/projects'
 import { caseStudyPath, handleLinkClick } from '../../hooks/useRoute'
@@ -92,7 +93,7 @@ export function MobileProjects() {
     <section
       id="projects"
       aria-labelledby="mobile-projects-heading"
-      className="flex h-[100svh] snap-start snap-always flex-col justify-center px-4 pt-16 pb-6"
+      className="relative flex h-[100svh] snap-start snap-always flex-col justify-center px-4 pt-16 pb-16"
     >
       {/* Header Row */}
       <div className="flex items-end justify-between gap-2">
@@ -112,26 +113,6 @@ export function MobileProjects() {
           <span className="font-mono text-[11px] text-muted">
             {activeIdx + 1} / {PROJECTS.length}
           </span>
-          <button
-            type="button"
-            onClick={() => scrollToCard(Math.max(0, activeIdx - 1))}
-            disabled={activeIdx === 0}
-            aria-label="Previous project"
-            className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-border bg-surface text-xs text-text disabled:opacity-35"
-          >
-            ←
-          </button>
-          <button
-            type="button"
-            onClick={() =>
-              scrollToCard(Math.min(PROJECTS.length - 1, activeIdx + 1))
-            }
-            disabled={activeIdx === PROJECTS.length - 1}
-            aria-label="Next project"
-            className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-border bg-surface text-xs text-text disabled:opacity-35"
-          >
-            →
-          </button>
         </div>
       </div>
 
@@ -168,12 +149,21 @@ export function MobileProjects() {
 
                 {/* Card Content */}
                 <div className="flex flex-col p-3.5">
-                  <p className="truncate text-[10px] font-medium uppercase tracking-wider text-accent">
-                    {project.category}
-                  </p>
-                  <h3 className="mt-0.5 truncate text-base font-bold tracking-tight text-text">
-                    {project.title}
-                  </h3>
+                  <div className="flex items-center gap-2.5">
+                    <ProjectLogo
+                      key={`${project.id}-${idx === activeIdx}`}
+                      projectId={project.id}
+                      className="h-10 w-10"
+                    />
+                    <div className="min-w-0">
+                      <p className="truncate text-[10px] font-medium uppercase tracking-wider text-accent">
+                        {project.category}
+                      </p>
+                      <h3 className="mt-0.5 truncate text-base font-bold tracking-tight text-text">
+                        {project.title}
+                      </h3>
+                    </div>
+                  </div>
                   <p className="truncate text-xs font-medium text-text/80">
                     {project.tagline}
                   </p>
@@ -253,19 +243,46 @@ export function MobileProjects() {
         })}
       </div>
 
-      {/* Swipe Hint Dots */}
-      <div className="mt-2.5 flex justify-center gap-1.5">
-        {PROJECTS.map((project, idx) => (
-          <button
-            key={project.id}
-            type="button"
-            onClick={() => scrollToCard(idx)}
-            aria-label={`View ${project.title}`}
-            className={`h-1.5 rounded-full transition-all ${
-              idx === activeIdx ? 'w-5 bg-accent' : 'w-1.5 bg-border'
-            }`}
-          />
-        ))}
+      {/* Prev / Next bar, pinned to the bottom-centre of this full-screen slide */}
+      <div
+        className="absolute inset-x-0 z-20 flex justify-center"
+        style={{ bottom: 'max(1rem, env(safe-area-inset-bottom))' }}
+      >
+        <div className="flex items-center gap-2.5 rounded-full border border-border bg-surface/85 p-1 shadow-md backdrop-blur-md dark:bg-[#111216]/85">
+              <button
+                type="button"
+                onClick={() => scrollToCard(Math.max(0, activeIdx - 1))}
+                disabled={activeIdx === 0}
+                aria-label="Previous project"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-surface text-xs text-text disabled:opacity-35"
+              >
+                ←
+              </button>
+          <div className="flex items-center gap-1.5">
+            {PROJECTS.map((project, idx) => (
+              <button
+                key={project.id}
+                type="button"
+                onClick={() => scrollToCard(idx)}
+                aria-label={`View ${project.title}`}
+                className={`h-1.5 rounded-full transition-all ${
+                  idx === activeIdx ? 'w-5 bg-accent' : 'w-1.5 bg-border'
+                }`}
+              />
+            ))}
+          </div>
+              <button
+                type="button"
+                onClick={() =>
+                  scrollToCard(Math.min(PROJECTS.length - 1, activeIdx + 1))
+                }
+                disabled={activeIdx === PROJECTS.length - 1}
+                aria-label="Next project"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-surface text-xs text-text disabled:opacity-35"
+              >
+                →
+              </button>
+        </div>
       </div>
 
       {/* Project Details & Case Study Bottom Sheet */}

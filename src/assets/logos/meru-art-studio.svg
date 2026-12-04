@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Meru Art Studio logo">
+  <style>
+    .ma-swipe{transform-origin:15px 64px;transform:scaleX(0);animation:ma-swipe .7s cubic-bezier(.65,0,.35,1) .1s forwards}
+    .ma-m{stroke-dasharray:1;stroke-dashoffset:1;animation:ma-draw 1s cubic-bezier(.65,0,.35,1) .55s forwards}
+    .ma-spark{transform-origin:78px 22px;transform:scale(0);animation:ma-pop .55s cubic-bezier(.34,1.56,.64,1) 1.35s forwards,ma-twinkle 3s ease-in-out 2.2s infinite}
+    @keyframes ma-swipe{to{transform:scaleX(1)}}
+    @keyframes ma-draw{to{stroke-dashoffset:0}}
+    @keyframes ma-pop{to{transform:scale(1) rotate(0)}}
+    @keyframes ma-twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(.78) rotate(45deg)}}
+    @media (prefers-reduced-motion:reduce){.ma-swipe,.ma-spark{transform:none;animation:none}.ma-m{stroke-dashoffset:0;animation:none}}
+  </style>
+  <rect width="96" height="96" rx="24" fill="#1E1A3A"/>
+  <path class="ma-swipe" d="M15 64.5Q16 57 24 56.5L76 53Q83 52.8 82 60.5L81 64Q80 70 73 70.5L22 73.5Q14 74 15 64.5Z" fill="#D9426F"/>
+  <path class="ma-m" pathLength="1" d="M25 67L30.5 29L48 55L65.5 29L71 67" fill="none" stroke="#fff" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="ma-spark" d="M78 13Q79.6 20.4 87 22Q79.6 23.6 78 31Q76.4 23.6 69 22Q76.4 20.4 78 13Z" fill="#F0A62E"/>
+</svg>

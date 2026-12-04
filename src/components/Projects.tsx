@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type TouchEvent } from 'react'
 import { caseStudyPath, handleLinkClick } from '../hooks/useRoute'
 import { ProjectMetrics } from './ProjectMetrics'
+import { ProjectLogo } from './ProjectLogo'
 import { PROJECTS, PROJECT_PREVIEWS, type Project } from '../data/projects'
 
 const TECH_TAG_STYLES: Record<string, string> = {
@@ -176,6 +177,8 @@ function ProjectPreviewFrame({ project }: { project: Project }) {
 export function Projects() {
   const sectionRef = useRef<HTMLElement | null>(null)
   const [isSectionNear, setIsSectionNear] = useState(false)
+  // The floating Prev/Next bar only shows while the section fills a good part of the screen
+  const [isInView, setIsInView] = useState(false)
   const [currentIndex, setCurrentIndex] = useState(0)
   // Live iframes are opt-in: only the project the visitor asked to preview gets mounted.
   const [liveProjectId, setLiveProjectId] = useState<string | null>(null)
@@ -197,7 +200,15 @@ export function Projects() {
     )
 
     observer.observe(el)
-    return () => observer.disconnect()
+    const viewObserver = new IntersectionObserver(
+      ([entry]) => setIsInView(entry.isIntersecting),
+      { rootMargin: '-35% 0px -35% 0px' },
+    )
+    viewObserver.observe(el)
+    return () => {
+      observer.disconnect()
+      viewObserver.disconnect()
+    }
   }, [])
 
   const prevSlide = () => {
@@ -282,13 +293,19 @@ export function Projects() {
             )}
           </div>
 
-          <p className="mt-2.5 text-xs font-medium text-accent">
-            {activeProject.category}
-          </p>
-
-          <h3 className="mt-1.5 text-lg font-bold tracking-tight text-text sm:text-2xl">
-            {activeProject.title}
-          </h3>
+          <div className="mt-3 flex items-center gap-3.5">
+            <ProjectLogo
+              key={activeProject.id}
+              projectId={activeProject.id}
+              className="h-12 w-12 sm:h-14 sm:w-14"
+            />
+            <div className="min-w-0">
+              <p className="text-xs font-medium text-accent">{activeProject.category}</p>
+              <h3 className="mt-0.5 text-lg font-bold tracking-tight text-text sm:text-2xl">
+                {activeProject.title}
+              </h3>
+            </div>
+          </div>
           <p className="mt-0.5 text-sm font-medium text-text/80">{activeProject.tagline}</p>
 
           <p className="mt-2 text-sm leading-relaxed text-muted sm:mt-2.5">
@@ -376,13 +393,19 @@ export function Projects() {
             </div>
           )}
 
-          {/* Carousel Controls */}
-          <div className="mt-4 flex items-center gap-3.5">
+          {/* Carousel Controls: pinned to the bottom-centre of the screen while the section is in view */}
+          <div
+            aria-hidden={!isInView}
+            inert={!isInView}
+            className={`fixed bottom-5 left-1/2 z-40 flex -translate-x-1/2 items-center gap-3.5 rounded-full border border-border bg-surface/85 p-1.5 shadow-[0_14px_34px_rgba(15,23,42,0.18)] backdrop-blur-md transition-all duration-300 ease-out ${
+              isInView ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
+            }`}
+          >
             <button
               type="button"
               onClick={prevSlide}
               aria-label="Previous project"
-              className="inline-flex items-center justify-center rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:border-black/20 hover:text-text dark:hover:border-white/25"
+              className="inline-flex items-center justify-center rounded-full border border-border bg-bg/60 px-4 py-1.5 text-xs font-medium text-muted transition-colors hover:border-black/20 hover:text-text dark:hover:border-white/25"
             >
               Prev
             </button>
@@ -408,7 +431,7 @@ export function Projects() {
               type="button"
               onClick={nextSlide}
               aria-label="Next project"
-              className="inline-flex items-center justify-center rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:border-black/20 hover:text-text dark:hover:border-white/25"
+              className="inline-flex items-center justify-center rounded-full border border-border bg-bg/60 px-4 py-1.5 text-xs font-medium text-muted transition-colors hover:border-black/20 hover:text-text dark:hover:border-white/25"
             >
               Next
             </button>

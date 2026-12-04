@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="MiruSync logo">
+  <style>
+    .ms-bar{opacity:0;animation:ms-in .6s cubic-bezier(.22,1,.36,1) forwards,ms-float 3.6s ease-in-out infinite}
+    .ms-b1{animation-delay:.1s,1.2s}.ms-b2{animation-delay:.25s,1.45s}.ms-b3{animation-delay:.4s,1.7s}
+    .ms-ring{stroke-dasharray:1;stroke-dashoffset:1;animation:ms-draw 1.2s cubic-bezier(.65,0,.35,1) .2s forwards}
+    @keyframes ms-in{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+    @keyframes ms-float{0%,100%{translate:0 0}50%{translate:1.5px 0}}
+    @keyframes ms-draw{to{stroke-dashoffset:0}}
+    @media (prefers-reduced-motion:reduce){.ms-bar{opacity:1;animation:none}.ms-ring{stroke-dashoffset:0;animation:none}}
+  </style>
+  <defs>
+    <linearGradient id="ms-border" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#38bdf8"/><stop offset=".5" stop-color="#818cf8"/><stop offset="1" stop-color="#c084fc"/></linearGradient>
+    <radialGradient id="ms-amb" cx="50%" cy="56%" r="46%"><stop offset="0" stop-color="#a855f7" stop-opacity=".28"/><stop offset="1" stop-color="#090d1a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="ms-top" x1="18" y1="15" x2="46" y2="23" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9333ea"/><stop offset="1" stop-color="#6d28d9"/></linearGradient>
+    <linearGradient id="ms-mid" x1="18" y1="27" x2="43" y2="35" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#5b21b6"/></linearGradient>
+    <linearGradient id="ms-bot" x1="16" y1="40" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#c026d3"/><stop offset=".55" stop-color="#a855f7"/><stop offset="1" stop-color="#d946ef"/></linearGradient>
+    <filter id="ms-glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#090d1a"/>
+  <rect width="64" height="64" rx="16" fill="url(#ms-amb)"/>
+  <rect class="ms-ring" pathLength="1" x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="url(#ms-border)" stroke-opacity=".6" stroke-width="1.5"/>
+  <g transform="rotate(10 32 32)">
+    <path class="ms-bar ms-b1" d="M18.5 17.4Q18.5 15 20.9 15Q32 13.2 43.1 15Q45.5 15 45.5 17.4L45.5 20.1Q45.5 22.5 43.1 22.5Q32 20.7 20.9 22.5Q18.5 22.5 18.5 20.1Z" fill="url(#ms-top)" stroke="#e9d5ff" stroke-opacity=".22" stroke-width=".6"/>
+    <path class="ms-bar ms-b2" d="M18.5 29.9Q18.5 27.5 20.9 27.5Q30.5 25.9 40.1 27.5Q42.5 27.5 42.5 29.9L42.5 32.6Q42.5 35 40.1 35Q30.5 33.4 20.9 35Q18.5 35 18.5 32.6Z" fill="url(#ms-mid)" stroke="#c7d2fe" stroke-opacity=".18" stroke-width=".6"/>
+    <path class="ms-bar ms-b3" d="M16.5 42.5Q16.5 40 19 40Q32 38.2 45 40Q47.5 40 47.5 42.5L47.5 45.5Q47.5 48 45 48Q32 46.2 19 48Q16.5 48 16.5 45.5Z" fill="url(#ms-bot)" stroke="#f5d0fe" stroke-opacity=".3" stroke-width=".6" filter="url(#ms-glow)"/>
+  </g>
+</svg>
