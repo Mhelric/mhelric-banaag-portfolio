@@ -397,3 +397,6 @@ body::before {
 .shot-in { animation: shot-in 380ms steps(4, end); }
 @keyframes shot-in { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .press-start, .shot-in { animation: none; } }
+
+/* Shave the traced portrait's light paper fringe on the dark theme */
+.dark .portrait-blend { filter: url(#portrait-halo-trim); }
