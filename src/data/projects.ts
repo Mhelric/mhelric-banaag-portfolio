@@ -127,8 +127,8 @@ export const PROJECTS: Project[] = [
       { value: '84', label: 'commits' },
       { value: '0', label: 'frameworks: vanilla JS' },
     ],
-    liveUrl: 'https://pokedex-app-v01.vercel.app/',
-    repoUrl: 'https://github.com/Mhelric/pokedex',
+    liveUrl: 'https://pokedexapp-v1.vercel.app/',
+    repoUrl: 'https://github.com/Mhelric/Pokedex',
     caseStudy: {
       problem:
         'Traditional Pokédex apps require users to already know a Pokémon’s name or ID number. Casual fans or players spotting a Pokémon in media need a way to identify it visually and immediately inspect its stats, types, and evolutions.',

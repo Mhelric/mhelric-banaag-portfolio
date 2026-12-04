@@ -7,7 +7,7 @@ Personal web developer and commercial illustration portfolio built with **React*
 ## Key Features
 
 - **Animated HTML5 Canvas Grid Background:** Lightweight 60fps `<canvas>` overlay that animates traveling light streaks along the `48px` grid lines and softly pulsing grid cells.
-- **Interactive Projects Carousel:** Smooth slider featuring a live scaled desktop `<iframe>` preview (`pokedex-app-v01.vercel.app`), color-coded tech stack badges, touch-swipe mobile support, and a **Case Study Modal**.
+- **Interactive Projects Carousel:** Smooth slider featuring a live scaled desktop `<iframe>` preview (`pokedexapp-v1.vercel.app`), color-coded tech stack badges, touch-swipe mobile support, and a **Case Study Modal**.
 - **Commercial Art Gallery & Lightbox:** Compact 4-card preview row backed by a full-resolution `.webp` lightbox viewer (keyboard `←` / `→` / `Esc` navigation + filmstrip thumbnails) and a **Commission Pricing & Workflow Modal**.
 - **Career Timeline, Certifications & Live GitHub Heatmap:** Interactive timeline with a full-screen **Certificate Lightbox** (`Incub8 Space Excellence Award` WebP + original PDF) and a live **GitHub Contributions Heatmap** fetching real-time activity for `@Mhelric`.
 - **Direct-to-Inbox Contact Card & Resume PDF:** Elevated inline contact form powered by Web3Forms API alongside 1-click email clipboard copy, social links, and a downloadable industry-standard **`resume.pdf`**.
