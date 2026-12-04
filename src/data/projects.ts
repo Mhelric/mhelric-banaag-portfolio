@@ -25,6 +25,10 @@ export interface Project {
   /** Real, verifiable numbers (repo + live-site measurements, Nov 2026) */
   metrics?: ProjectMetric[]
   caseStudy?: CaseStudy
+  /** Honest credit for how the project's art was made */
+  artCredit?: string
+  /** Trailer video (for games) */
+  trailerUrl?: string
 }
 
 /** Static screenshots used as previews (cheap to load, no live iframe needed). */
@@ -34,9 +38,31 @@ export const PROJECT_PREVIEWS: Record<string, string> = {
   'pokedex-lens': '/projects/pokedex-lens.webp',
   mirusync: '/projects/mirusync.webp',
   'lovey-games': '/projects/lovey-game.webp',
+  'neos-quest': '/projects/neos-quest/poster.webp',
 }
 
 export const PROJECTS: Project[] = [
+  {
+    id: 'neos-quest',
+    title: "Neo's Quest",
+    tagline: 'A 2D pixel-art action-adventure, in development',
+    category: 'Game Dev • Godot 4 Top-Down Action RPG',
+    summary:
+      "A Zelda-like top-down adventure about a blacksmith's boy and a bossy little Whisp putting the shattered Prism of Dawn back together. The current build is playable: 8-way movement with a dodge roll, sword-and-shield combat with a timed parry, a living village, and Arthur's house and forge.",
+    techStack: ['Godot 4', 'GDScript', 'Pixel Art', 'Generative AI', 'HyperFrames', 'GitHub Pages'],
+    status: 'in-progress',
+    featured: true,
+    metrics: [
+      { value: '104', label: 'GDScript files, ~26.7k lines' },
+      { value: '24', label: 'headless test suites' },
+      { value: '1:33', label: 'trailer captured in-engine' },
+    ],
+    liveUrl: 'https://mhelric.github.io/neos-quest/',
+    repoUrl: 'https://github.com/Mhelric/neos-quest',
+    trailerUrl: 'https://mhelric.github.io/neos-quest/assets/video/neos_quest_trailer.mp4',
+    artCredit:
+      'Art made with generative AI, directed in my own style: I set the art direction, style guides and palettes, then review, clean up and approve every sprite before it goes in the game.',
+  },
   {
     id: 'pass-vault',
     title: 'Pass-Vault',

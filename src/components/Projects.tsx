@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type TouchEvent } from 'react'
 import { caseStudyPath, handleLinkClick } from '../hooks/useRoute'
 import { ProjectMetrics } from './ProjectMetrics'
 import { ProjectLogo } from './ProjectLogo'
+import { GameShowcase } from './GameShowcase'
 import { PROJECTS, PROJECT_PREVIEWS, type Project } from '../data/projects'
 
 const TECH_TAG_STYLES: Record<string, string> = {
@@ -312,6 +313,16 @@ export function Projects() {
             {activeProject.summary}
           </p>
 
+          {activeProject.artCredit && (
+            <p className="mt-2.5 flex gap-2 rounded-lg border border-pink-500/30 bg-pink-500/5 px-3 py-2 text-xs leading-relaxed text-muted">
+              <span aria-hidden="true" className="text-pink-400">✎</span>
+              <span>
+                <strong className="font-semibold text-text">AI-assisted art, in my style.</strong>{' '}
+                {activeProject.artCredit}
+              </span>
+            </p>
+          )}
+
           <ProjectMetrics metrics={activeProject.metrics} className="mt-3.5" />
 
           {/* Colored Tech Stack Pills */}
@@ -332,7 +343,7 @@ export function Projects() {
             })}
           </ul>
 
-          {isShipped && (
+          {(isShipped || activeProject.liveUrl) && (
             <div className="mt-4 flex flex-wrap items-center gap-2.5 border-t border-border pt-4">
               {activeProject.liveUrl && (
                 <a
@@ -341,7 +352,7 @@ export function Projects() {
                   rel="noopener noreferrer"
                   className="inline-flex flex-1 whitespace-nowrap items-center justify-center rounded-lg bg-accent-solid px-4 py-2 text-xs font-medium text-white transition-opacity hover:opacity-90 sm:flex-initial"
                 >
-                  Live Demo ↗
+                  {activeProject.trailerUrl ? 'Official Site ↗' : 'Live Demo ↗'}
                 </a>
               )}
 
@@ -451,7 +462,7 @@ export function Projects() {
             {PROJECTS.map((project, slideIndex) => {
               const projectShipped = project.status === 'shipped'
               // Pass-Vault sends X-Frame-Options: DENY, so it can't be embedded; it gets its animated sign-in preview instead.
-              const canEmbed = Boolean(project.liveUrl) && project.id !== 'pass-vault'
+              const canEmbed = Boolean(project.liveUrl) && project.id !== 'pass-vault' && !project.trailerUrl
               const isLive = canEmbed && liveProjectId === project.id && slideIndex === currentIndex
               const cleanDomain = project.liveUrl
                 ? project.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')
@@ -491,7 +502,11 @@ export function Projects() {
                     )}
                   </div>
 
-                  {isLive && project.liveUrl ? (
+                  {project.trailerUrl ? (
+                    <div className="aspect-[16/10] max-h-[50svh] w-full overflow-hidden">
+                      <GameShowcase project={project} isActive={isSectionNear && slideIndex === currentIndex} />
+                    </div>
+                  ) : isLive && project.liveUrl ? (
                     <div className="relative aspect-[16/10] max-h-[50svh] w-full overflow-hidden bg-bg">
                       {/* Screenshot underneath so there's no blank flash while the app boots */}
                       <div className="absolute inset-0">

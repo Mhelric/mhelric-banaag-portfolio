@@ -1,3 +1,4 @@
+import { GameShowcase } from '../GameShowcase'
 import { ProjectLogo } from '../ProjectLogo'
 import { useRef, useState } from 'react'
 import { PROJECTS, PROJECT_PREVIEWS, type Project } from '../../data/projects'
@@ -27,6 +28,8 @@ const DEFAULT_TAG_STYLE = 'border-border bg-bg text-muted'
 
 function MobileProjectPreview({ project, isActive }: { project: Project; isActive: boolean }) {
   const screenshot = PROJECT_PREVIEWS[project.id]
+
+  if (project.trailerUrl) return <GameShowcase project={project} isActive={isActive} compact />
 
   // Lovey Game is light enough (~45 KB JS) to run live, but only once its card is actually on screen.
   if (project.id === 'lovey-games' && project.liveUrl && isActive) {
@@ -170,6 +173,11 @@ export function MobileProjects() {
                   <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-muted">
                     {project.summary}
                   </p>
+                  {project.artCredit && (
+                    <p className="mt-1.5 text-[11px] font-medium text-pink-400">
+                      ✎ AI-assisted art, in my style
+                    </p>
+                  )}
 
                   {/* Top 3 Tech Badges + Overflow */}
                   <ul className="mt-2.5 flex flex-wrap gap-1">
@@ -199,7 +207,7 @@ export function MobileProjects() {
                         rel="noopener noreferrer"
                         className="inline-flex flex-1 items-center justify-center rounded-xl bg-accent-solid px-3 py-2 text-xs font-semibold text-white"
                       >
-                        Live Demo ↗
+                        {project.trailerUrl ? 'Official Site ↗' : 'Live Demo ↗'}
                       </a>
                     )}
 
@@ -368,7 +376,7 @@ export function MobileProjects() {
                   rel="noopener noreferrer"
                   className="inline-flex flex-1 items-center justify-center rounded-xl bg-accent-solid px-3.5 py-2.5 text-xs font-semibold text-white"
                 >
-                  Open Live App ↗
+                  {selectedProject.trailerUrl ? 'Official Site ↗' : 'Open Live App ↗'}
                 </a>
               )}
               {selectedProject.apkUrl && (
