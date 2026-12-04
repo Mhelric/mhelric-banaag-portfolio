@@ -7,6 +7,12 @@ import { ProjectMetrics } from '../ProjectMetrics'
 import { MobileBottomSheet } from './MobileBottomSheet'
 
 const TECH_TAG_STYLES: Record<string, string> = {
+  'Godot 4': 'border-blue-500/40 bg-blue-500/10 text-blue-700 dark:border-blue-400/30 dark:text-blue-300',
+  GDScript: 'border-cyan-500/40 bg-cyan-500/10 text-cyan-700 dark:border-cyan-400/30 dark:text-cyan-300',
+  'Pixel Art': 'border-lime-500/40 bg-lime-500/10 text-lime-700 dark:border-lime-400/30 dark:text-lime-300',
+  'Generative AI': 'border-fuchsia-500/40 bg-fuchsia-500/10 text-fuchsia-700 dark:border-fuchsia-400/30 dark:text-fuchsia-300',
+  HyperFrames: 'border-orange-500/40 bg-orange-500/10 text-orange-700 dark:border-orange-400/30 dark:text-orange-300',
+  'GitHub Pages': 'border-slate-500/40 bg-slate-500/10 text-slate-700 dark:border-slate-400/30 dark:text-slate-300',
   JavaScript: 'border-amber-500/40 bg-amber-500/10 text-amber-700 dark:border-amber-400/30 dark:text-amber-300',
   HTML5: 'border-orange-500/40 bg-orange-500/10 text-orange-700 dark:border-orange-500/30 dark:text-orange-300',
   CSS3: 'border-sky-500/40 bg-sky-500/10 text-sky-700 dark:border-sky-400/30 dark:text-sky-300',

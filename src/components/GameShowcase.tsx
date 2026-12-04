@@ -1,14 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import type { Project } from '../data/projects'
-
-/** In-engine captures from the current build, cycled in the little "screen" inset. */
-const NEOS_QUEST_SHOTS = [
-  { src: '/projects/neos-quest/shot_field_1.webp', label: 'Dawnhearth Field' },
-  { src: '/projects/neos-quest/shot_house_1.webp', label: "Arthur's house" },
-  { src: '/projects/neos-quest/shot_field_2.webp', label: 'The river crossing' },
-  { src: '/projects/neos-quest/shot_house_2.webp', label: 'The forge' },
-  { src: '/projects/neos-quest/shot_field_3.webp', label: 'Dawnhearth Field' },
-]
 
 interface GameShowcaseProps {
   project: Project
@@ -22,21 +13,11 @@ interface GameShowcaseProps {
  * a blinking PRESS START that plays the in-engine trailer, and a mini screen cycling
  * real captures from the current build. The trailer only loads when the visitor asks for it.
  */
-export function GameShowcase({ project, isActive, compact = false }: GameShowcaseProps) {
+export function GameShowcase({ project, isActive }: GameShowcaseProps) {
   const [playing, setPlaying] = useState(false)
-  const [shotIdx, setShotIdx] = useState(0)
   const showPlayer = playing && isActive
 
-  useEffect(() => {
-    if (!isActive || showPlayer) return
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduce) return
-    const id = window.setInterval(() => setShotIdx((i) => (i + 1) % NEOS_QUEST_SHOTS.length), 2600)
-    return () => window.clearInterval(id)
-  }, [isActive, showPlayer])
-
   const poster = '/projects/neos-quest/poster.webp'
-  const shot = NEOS_QUEST_SHOTS[shotIdx]
 
   return (
     <div className="game-screen relative h-full w-full overflow-hidden bg-[#0e0c1f]">
@@ -85,22 +66,6 @@ export function GameShowcase({ project, isActive, compact = false }: GameShowcas
               ▶ PRESS START · TRAILER
             </span>
           </button>
-
-          {/* Mini screen with real in-engine captures */}
-          {!compact && (
-            <figure className="pointer-events-none absolute bottom-3 left-3 z-10 w-[30%] min-w-[130px] overflow-hidden rounded-md border-2 border-[#ffd166]/80 bg-black shadow-[0_6px_0_#000]">
-              <img
-                key={shot.src}
-                src={shot.src}
-                alt=""
-                className="shot-in block aspect-video w-full [image-rendering:pixelated]"
-              />
-              <figcaption className="pixel-font flex items-center gap-1.5 bg-[#0e0c1f] px-1.5 py-0.5 text-[9px] tracking-wider text-[#cfe8ff]">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#ff5c5c]" />
-                IN-ENGINE · {shot.label.toUpperCase()}
-              </figcaption>
-            </figure>
-          )}
         </>
       )}
     </div>
