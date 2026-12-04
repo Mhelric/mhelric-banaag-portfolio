@@ -211,6 +211,53 @@ const TOOLS: ToolItem[] = [
     ),
   },
   {
+    name: 'Claude',
+    colorClass: 'text-[#D97757]',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" className="h-5 w-5">
+        <path d="M12 2.5v6M12 15.5v6M2.5 12h6M15.5 12h6M5.3 5.3l4.2 4.2M14.5 14.5l4.2 4.2M18.7 5.3l-4.2 4.2M9.5 14.5l-4.2 4.2" />
+      </svg>
+    ),
+  },
+  {
+    name: 'Claude Code',
+    colorClass: 'text-[#D97757]',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
+        <rect x="2.5" y="4" width="19" height="16" rx="3" />
+        <path d="m7 10 3 2.5L7 15M12.5 15h4.5" />
+      </svg>
+    ),
+  },
+  {
+    name: 'Lighthouse',
+    colorClass: 'text-[#F44B21]',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5">
+        <path d="M11 1.5h2v2h2.2l.8 3H8l.8-3H11v-2Zm-3.2 6h8.4l1.9 14H5.9l1.9-14Zm1 2.6-.4 3 7.6-2.2-.2-.8H8.8Zm-.8 6 .1.9 8.5-2.5-.2-1.4L8 16.1ZM3 6l3 1-.4 1.2-3-1L3 6Zm18 0 .4 1.2-3 1L18 7l3-1Z" />
+      </svg>
+    ),
+  },
+  {
+    name: 'Python',
+    colorClass: 'text-[#3776AB]',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5">
+        <path d="M11.9 1C6.4 1 6.7 3.4 6.7 3.4v2.5h5.3v.8H4.6S1 6.2 1 11.9s3.1 5.5 3.1 5.5H6v-2.6s-.1-3.1 3.1-3.1h5.3s3 0 3-2.9V3.9S17.8 1 11.9 1ZM9 2.7a1 1 0 1 1 0 1.9 1 1 0 0 1 0-1.9Z" />
+        <path d="M12.1 23c5.5 0 5.2-2.4 5.2-2.4v-2.5H12v-.8h7.4s3.6.4 3.6-5.3-3.1-5.5-3.1-5.5H18v2.6s.1 3.1-3.1 3.1H9.6s-3 0-3 2.9v4.9S6.2 23 12.1 23Zm2.9-1.7a1 1 0 1 1 0-1.9 1 1 0 0 1 0 1.9Z" />
+      </svg>
+    ),
+  },
+  {
+    name: 'FFmpeg',
+    colorClass: 'text-[#5CB85C]',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5">
+        <path d="M2 2h5L2 7V2Zm0 8.5L10.5 2H15L2 15v-4.5Zm0 8L18.5 2H22v1.5L3.5 22H2v-3.5ZM11.5 22 22 11.5V16l-6 6h-4.5ZM22 22h-3l3-3v3Z" />
+      </svg>
+    ),
+  },
+  {
     name: 'Antigravity IDE',
     colorClass: 'text-[#4F8CFF]',
     icon: (
