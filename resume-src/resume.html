@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mhelric B. Banaag — Resume</title>
+<style>
+  @page { size: Letter; margin: 0.35in 0.55in; }
+  * { box-sizing: border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; color: #1f2937; font-size: 9.4pt; line-height: 1.28; margin: 0; }
+  a { color: #1f2937; text-decoration: none; }
+  h1 { text-align: center; font-size: 22pt; margin: 0; letter-spacing: 1px; color: #111827; }
+  .title { text-align: center; font-weight: bold; font-size: 11pt; margin: 2px 0 3px; }
+  .contact { text-align: center; color: #374151; font-size: 9.5pt; }
+  h2 { font-size: 11pt; letter-spacing: 1px; margin: 9px 0 4px; padding-bottom: 2px; border-bottom: 1px solid #111827; color: #111827; }
+  p { margin: 0; }
+  .row { display: flex; justify-content: space-between; gap: 12px; }
+  .item { margin-top: 5px; }
+  .head { font-weight: bold; color: #111827; }
+  .right { font-weight: bold; white-space: nowrap; }
+  .sub { font-style: italic; color: #374151; }
+  ul { margin: 2px 0 0; padding-left: 17px; }
+  li { margin: 0; }
+  .skills p { margin: 2px 0; }
+</style>
+</head>
+<body>
+<h1>MHELRIC B. BANAAG</h1>
+<div class="title">Front-End Developer</div>
+<div class="contact">Cavite, Philippines | +63 945 512 1351 | <a href="mailto:mhelricbanaag102703@gmail.com">mhelricbanaag102703@gmail.com</a></div>
+<div class="contact"><a href="https://mhelric.vercel.app">mhelric.vercel.app</a> | <a href="https://github.com/Mhelric">github.com/Mhelric</a> | <a href="https://linkedin.com/in/mhelric-banaag-7797622b0">linkedin.com/in/mhelric-banaag-7797622b0</a></div>
+
+<h2>SUMMARY</h2>
+<p>Front-end developer and 2026 Computer Science graduate who builds and ships production web and Android apps with React, TypeScript and Supabase. Experienced in secure data design (PostgreSQL Row-Level Security, client-side encryption), offline-first sync and CI-driven releases. Excellence Award recipient as a backend intern, with 4+ years of client work as a commercial illustrator that carries into polished, accessible UI.</p>
+
+<h2>EXPERIENCE</h2>
+<div class="item">
+  <div class="row"><span class="head">Back End Developer Intern, Incub8 Space</span><span class="right">Jul 2025 – Aug 2025</span></div>
+  <div class="row sub"><span>Internship</span><span>Kawit, Cavite (Hybrid)</span></div>
+  <ul>
+    <li>Built backend services, relational database schemas and authentication flows with Supabase and PostgreSQL.</li>
+    <li>Integrated backend data layers with front-end web interfaces in a hybrid engineering team.</li>
+    <li>Received the Excellence Award for outstanding technical performance, leadership and dedication.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="row"><span class="head">Commercial Illustrator, TopDeck Studio</span><span class="right">Jan 2026 – Present</span></div>
+  <div class="row sub"><span>Contract</span><span>Limassol, Cyprus (Remote)</span></div>
+  <ul>
+    <li>Produce character and creature assets to international studio briefs through structured review milestones across time zones.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="row"><span class="head">Freelance Digital Artist, meru_art</span><span class="right">Apr 2022 – Present</span></div>
+  <div class="row sub"><span>Self-Employed</span><span>Remote</span></div>
+  <ul>
+    <li>Manage the full client lifecycle for international commissions: scoping, pricing, staged approvals and final delivery.</li>
+    <li>Built and run a custom full-stack commission platform (Meru Art Studio, below) to handle orders and client files.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="row"><span class="head">Service Crew (Part-Time), McDonald's Cavite City; prev. Chowking (2022)</span><span class="right">Feb 2025 – Present</span></div>
+ <ul>
+    <li>Deliver fast, accurate customer service in a high-volume team while balancing full-time studies and freelance work.</li>
+  </ul>
+</div>
+
+<h2>PROJECTS</h2>
+<div class="item">
+  <div class="row"><span class="head">Pass-Vault | React, TypeScript, Supabase, Capacitor</span><a class="right" href="https://pass-vault-mhel.vercel.app">pass-vault-mhel.vercel.app</a></div>
+  <ul>
+    <li>Built a zero-knowledge password manager with client-side Argon2id and AES-256-GCM encryption (server never sees plaintext).</li>
+    <li>Shipped a 5-package monorepo as a PWA, Manifest V3 extension and signed biometric-unlock Android app.</li>
+    <li>Implemented offline-first IndexedDB sync and covered the crypto and core packages with 23 unit tests.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="row"><span class="head">Meru Art Studio | React, TypeScript, PostgreSQL, Supabase</span><a class="right" href="https://meru-art-studio.vercel.app">meru-art-studio.vercel.app</a></div>
+  <ul>
+    <li>Designed a PostgreSQL schema with 14 migrations and 45 Row-Level Security policies isolating client and artist data.</li>
+    <li>Built a 3-step order flow with live USD/PHP pricing, an availability calendar, client file vaults and an admin dashboard.</li>
+    <li>Added Google and Discord OAuth and an automated image optimization pipeline; 71 unit tests.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="row"><span class="head">MiruSync | React, TypeScript, GraphQL, GitHub Actions</span><a class="right" href="https://mirusync.vercel.app">mirusync.vercel.app</a></div>
+  <ul>
+    <li>Unified the MyAnimeList REST (OAuth2 PKCE) and AniList GraphQL APIs behind a single provider interface.</li>
+    <li>Built offline-first sync with Dexie and Supabase Realtime for cross-device settings.</li>
+    <li>Automated signed Android releases with GitHub Actions: 31 releases and 75 downloads.</li>
+  </ul>
+</div>
+
+<h2>SKILLS</h2>
+<div class="skills">
+  <p><b>Languages:</b> TypeScript, JavaScript (ES6+), HTML, CSS, SQL</p>
+  <p><b>Front-End:</b> React, Preact, Tailwind CSS, Framer Motion, TanStack Query, PWAs, responsive and accessible UI</p>
+  <p><b>Back-End &amp; Data:</b> Supabase, PostgreSQL, Row-Level Security, REST, GraphQL, OAuth2/PKCE, IndexedDB</p>
+  <p><b>Tools:</b> Git, GitHub Actions, Vite, Vitest, Vercel, Capacitor (Android)</p>
+  <p><b>Design &amp; Illustration:</b> Commissioned character and concept art, client briefs and revisions, color and composition</p>
+</div>
+
+<h2>EDUCATION</h2>
+<div class="item">
+  <div class="row"><span class="head">BS Computer Science, Cavite State University – Cavite City Campus</span><span class="right">Jul 2026</span></div>
+  <ul>
+    <li>Excellence Award, Backend Developer Intern, Incub8 Space (2025)</li>
+    <li>Academic Excellence With Honors, STEM, Batangas Eastern Colleges (2022)</li>
+  </ul>
+</div>
+</body>
+</html>
