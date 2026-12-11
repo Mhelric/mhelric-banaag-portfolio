@@ -50,7 +50,7 @@ const PASS_VAULT_SIGNIN_GIFS = [
   'https://pass-vault-mhel.vercel.app/signin-bg-8.gif',
 ]
 
-function PassVaultSignInPreview({ isActive }: { isActive: boolean }) {
+export function PassVaultSignInPreview({ isActive }: { isActive: boolean }) {
   const [gifIdx, setGifIdx] = useState(0)
 
   useEffect(() => {
@@ -186,9 +186,9 @@ export function Projects() {
   const [isSectionNear, setIsSectionNear] = useState(false)
   // The floating Prev/Next bar only shows while the section fills a good part of the screen
   const [isInView, setIsInView] = useState(false)
+  // Live previews auto-play whenever the Projects section is visible on screen, and turn off when off screen.
+  const [isPreviewOnScreen, setIsPreviewOnScreen] = useState(false)
   const [currentIndex, setCurrentIndex] = useState(0)
-  // Live iframes are opt-in: only the project the visitor asked to preview gets mounted.
-  const [liveProjectId, setLiveProjectId] = useState<string | null>(null)
   const [touchStartX, setTouchStartX] = useState<number | null>(null)
 
   const totalSlides = PROJECTS.length
@@ -212,9 +212,15 @@ export function Projects() {
       { rootMargin: '-35% 0px -35% 0px' },
     )
     viewObserver.observe(el)
+    const previewObserver = new IntersectionObserver(
+      ([entry]) => setIsPreviewOnScreen(entry.isIntersecting),
+      { threshold: 0.15 },
+    )
+    previewObserver.observe(el)
     return () => {
       observer.disconnect()
       viewObserver.disconnect()
+      previewObserver.disconnect()
     }
   }, [])
 
@@ -467,9 +473,10 @@ export function Projects() {
           >
             {PROJECTS.map((project, slideIndex) => {
               const projectShipped = project.status === 'shipped'
+              const isSlideActive = isPreviewOnScreen && slideIndex === currentIndex
               // Pass-Vault sends X-Frame-Options: DENY, so it can't be embedded; it gets its animated sign-in preview instead.
               const canEmbed = Boolean(project.liveUrl) && project.id !== 'pass-vault' && !project.trailerUrl
-              const isLive = canEmbed && liveProjectId === project.id && slideIndex === currentIndex
+              const isLive = canEmbed && isSlideActive
               const cleanDomain = project.liveUrl
                 ? project.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')
                 : 'In development'
@@ -485,20 +492,11 @@ export function Projects() {
                         {cleanDomain}
                       </span>
                     </div>
-                    {canEmbed ? (
-                      <button
-                        type="button"
-                        tabIndex={slideIndex === currentIndex ? 0 : -1}
-                        onClick={() => setLiveProjectId(isLive ? null : project.id)}
-                        aria-pressed={isLive}
-                        className={`rounded-md border px-2 py-0.5 text-[11px] font-medium transition-colors ${
-                          isLive
-                            ? 'border-accent/50 bg-accent/15 text-accent'
-                            : 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-400'
-                        }`}
-                      >
-                        {isLive ? '■ Stop preview' : '▶ Try it live'}
-                      </button>
+                    {(isLive || (project.id === 'pass-vault' && isSlideActive) || (project.trailerUrl && isSlideActive)) ? (
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                        Live preview
+                      </span>
                     ) : (
                       projectShipped && (
                         <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
@@ -510,7 +508,7 @@ export function Projects() {
 
                   {project.trailerUrl ? (
                     <div className="aspect-[16/10] max-h-[50svh] w-full overflow-hidden">
-                      <GameShowcase project={project} isActive={isSectionNear && slideIndex === currentIndex} />
+                      <GameShowcase project={project} isActive={isSlideActive} />
                     </div>
                   ) : isLive && project.liveUrl ? (
                     <div className="relative aspect-[16/10] max-h-[50svh] w-full overflow-hidden bg-bg">
@@ -534,7 +532,7 @@ export function Projects() {
                     >
                       {/* Pass-Vault enforces strict zero-knowledge security headers (X-Frame-Options: DENY), so browsers block iframe embeds. Show its live animated Sign In preview instead. */}
                       {project.id === 'pass-vault' ? (
-                        <PassVaultSignInPreview isActive={isSectionNear && slideIndex === currentIndex} />
+                        <PassVaultSignInPreview isActive={isSlideActive} />
                       ) : (
                         <ProjectPreviewFrame project={project} />
                       )}

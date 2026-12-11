@@ -79,7 +79,7 @@ export function MobileLayout() {
         className="mobile-deck no-scrollbar h-[100svh] w-full snap-y snap-mandatory overflow-y-auto overscroll-y-contain scroll-smooth [&>section]:mx-auto [&>section]:w-full [&>section]:max-w-[640px]"
       >
         <MobileHero onExploreProjects={() => scrollToSlide(1)} />
-        <MobileProjects />
+        <MobileProjects isSectionActive={activeIndex === 1} />
         <MobileArt />
         <MobileExperience />
         <MobileSkills />

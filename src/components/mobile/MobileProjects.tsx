@@ -1,5 +1,6 @@
 import { GameShowcase } from '../GameShowcase'
 import { ProjectLogo } from '../ProjectLogo'
+import { PassVaultSignInPreview } from '../Projects'
 import { useRef, useState } from 'react'
 import { PROJECTS, PROJECT_PREVIEWS, type Project } from '../../data/projects'
 import { caseStudyPath, handleLinkClick } from '../../hooks/useRoute'
@@ -37,8 +38,22 @@ function MobileProjectPreview({ project, isActive }: { project: Project; isActiv
 
   if (project.trailerUrl) return <GameShowcase project={project} isActive={isActive} compact />
 
-  // Lovey Game is light enough (~45 KB JS) to run live, but only once its card is actually on screen.
-  if (project.id === 'lovey-games' && project.liveUrl && isActive) {
+  if (project.id === 'pass-vault') {
+    return isActive ? (
+      <PassVaultSignInPreview isActive={isActive} />
+    ) : screenshot ? (
+      <img
+        src={screenshot}
+        alt={`${project.title} preview`}
+        loading="lazy"
+        decoding="async"
+        className="h-full w-full object-cover object-top"
+      />
+    ) : null
+  }
+
+  // Auto-play live iframe preview while this card is active and on screen; unmount when off screen.
+  if (project.liveUrl && isActive) {
     return (
       <div className="relative h-full w-full overflow-hidden bg-bg">
         {screenshot && (
@@ -78,7 +93,7 @@ function MobileProjectPreview({ project, isActive }: { project: Project; isActiv
   )
 }
 
-export function MobileProjects() {
+export function MobileProjects({ isSectionActive }: { isSectionActive: boolean }) {
   const scrollerRef = useRef<HTMLDivElement | null>(null)
   const [activeIdx, setActiveIdx] = useState(0)
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
@@ -144,7 +159,7 @@ export function MobileProjects() {
               <div className="flex flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-sm dark:bg-[#111216]">
                 {/* Lightweight 16:10 Preview */}
                 <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border bg-bg">
-                  <MobileProjectPreview project={project} isActive={idx === activeIdx} />
+                  <MobileProjectPreview project={project} isActive={isSectionActive && idx === activeIdx} />
                   <span
                     className={`absolute top-2.5 left-2.5 rounded-full border px-2 py-0.5 font-mono text-[10px] font-medium backdrop-blur-md ${
                       isShipped

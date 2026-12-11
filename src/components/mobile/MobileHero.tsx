@@ -1,4 +1,3 @@
-import { PortraitHaloFilter } from '../PortraitHaloFilter'
 import { SketchUnderline } from '../SketchUnderline'
 interface MobileHeroProps {
   onExploreProjects: () => void
@@ -44,18 +43,17 @@ export function MobileHero({ onExploreProjects }: MobileHeroProps) {
           Cavite, PH
         </span>
 
-        {/* Self-portrait illustration (vector), cropped to half body: the image is ~1.8x the stage
+        {/* Illustrated portrait, cropped to half body: the image is ~1.8x the stage
             height and anchored to the top, so the stage shows head to waist. */}
         <div className="absolute inset-0 z-10 overflow-hidden [mask-image:linear-gradient(to_bottom,#000_78%,transparent)]">
-        <PortraitHaloFilter />
         <img
-          src="/mhelric-drawn.svg"
-          alt="Illustrated self-portrait of Mhelric Banaag holding a laptop and stylus"
-          width={1744}
-          height={3570}
+          src="/mhelric-hero.webp"
+          alt="Illustrated portrait of Mhelric Banaag holding a laptop and stylus"
+          width={573}
+          height={1024}
           decoding="async"
           fetchPriority="high"
-          className="portrait-blend absolute top-[4%] left-1/2 h-[182%] w-auto max-w-none -translate-x-1/2 object-contain object-top"
+          className="absolute top-[4%] left-1/2 h-[182%] w-auto max-w-none -translate-x-1/2 object-contain object-top drop-shadow-[0_14px_28px_rgba(0,0,0,0.4)]"
         />
         </div>
       </div>
