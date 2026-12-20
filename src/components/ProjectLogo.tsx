@@ -4,6 +4,7 @@ import pokedexLens from '../assets/logos/pokedex-lens.svg?raw'
 import miruSync from '../assets/logos/mirusync.svg?raw'
 import loveyGames from '../assets/logos/lovey-games.svg?raw'
 import neosQuest from '../assets/logos/neos-quest.svg?raw'
+import paletteThief from '../assets/logos/palette-thief.svg?raw'
 
 /** Animated SVG logos, recreated from each project's own brand mark. */
 const LOGOS: Record<string, string> = {
@@ -13,6 +14,7 @@ const LOGOS: Record<string, string> = {
   mirusync: miruSync,
   'lovey-games': loveyGames,
   'neos-quest': neosQuest,
+  'palette-thief': paletteThief,
 }
 
 interface ProjectLogoProps {

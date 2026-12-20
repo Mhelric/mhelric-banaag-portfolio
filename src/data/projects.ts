@@ -39,6 +39,7 @@ export const PROJECT_PREVIEWS: Record<string, string> = {
   mirusync: '/projects/mirusync.webp',
   'lovey-games': '/projects/lovey-game.webp',
   'neos-quest': '/projects/neos-quest/poster.webp',
+  'palette-thief': '/projects/palette-thief.webp',
 }
 
 export const PROJECTS: Project[] = [
@@ -62,6 +63,34 @@ export const PROJECTS: Project[] = [
     trailerUrl: 'https://mhelric.github.io/neos-quest/assets/video/neos_quest_trailer.mp4',
     artCredit:
       'Art made with generative AI, directed in my own style: I set the art direction, style guides and palettes, then review, clean up and approve every sprite before it goes in the game.',
+  },
+  {
+    id: 'palette-thief',
+    title: 'Palette Thief',
+    tagline: 'Color-story analyzer for artists',
+    category: 'Image Processing • Offline-First PWA',
+    summary:
+      'Drop in an illustration, painting or film still and read its color story: a palette clustered with weighted k-means++ in OKLab inside a Web Worker, value and warm/cool studies, and a harmony read on the painter\'s color wheel. Exports Procreate .swatches, Adobe .ase, GIMP/Krita .gpl, CSS and Tailwind, plus a share card. Installs, works offline, and never uploads the image.',
+    techStack: ['TypeScript', 'React', 'Tailwind CSS', 'Web Workers', 'OKLab / k-means++', 'PWA (Workbox)', 'Vitest', 'Vite', 'Vercel'],
+    status: 'shipped',
+    featured: true,
+    metrics: [
+      { value: '21–38 ms', label: 'palette time on a laptop CPU' },
+      { value: '92 KB', label: 'gzipped JS, works offline' },
+      { value: '85', label: 'unit tests: color math & file formats' },
+    ],
+    liveUrl: 'https://palette-thief-tau.vercel.app/',
+    repoUrl: 'https://github.com/Mhelric/palette-thief',
+    caseStudy: {
+      problem:
+        'Most palette pickers stop at five HEX codes. They cluster in RGB, so swatches don\'t match what the eye sees; they count the white backdrop behind character art as the main color; they hand back codes when painting apps want swatch files; and many upload the image, which rules out client work under NDA.',
+      role:
+        'Solo, from plan to launch: scoped the milestones, designed the UI (Figma mockup, then a written design system), built the color engine, the three studio views, the binary and ZIP file writers, the offline PWA, and the CI and Vercel deployment.',
+      challenges:
+        'Keeping analysis fast and true at once: pixels are binned with exact per-bin means, then clustered with seeded, weighted k-means++ in OKLab, after a flat backdrop is detected and skipped. Harmony needed hues mapped from OKLCH onto the red-yellow-blue wheel painters learn on, then template fitting across every rotation. The Adobe .ase writer is a hand-written big-endian binary format.',
+      outcome:
+        'Shipped an installable, offline PWA that finds a palette in 21–38 ms (median, 8 colors) on a Ryzen 5 laptop, loads 92 KB of gzipped JS, and scores 100 for Lighthouse accessibility, best practices and SEO (95+ mobile performance), with $0 hosting and no data leaving the device.',
+    },
   },
   {
     id: 'pass-vault',

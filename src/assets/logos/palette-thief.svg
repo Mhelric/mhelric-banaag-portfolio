@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Palette Thief logo">
+  <style>
+    .pt-chip{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);animation:pt-rise .7s cubic-bezier(.2,.9,.3,1) forwards}
+    .pt-c2{animation-delay:.12s}
+    .pt-c3{animation-delay:.24s}
+    .pt-pin{opacity:0;transform-box:fill-box;transform-origin:center;animation:pt-pin .45s cubic-bezier(.2,.9,.3,1) .8s forwards}
+    .pt-p2{animation-delay:.92s}
+    .pt-p3{animation-delay:1.04s}
+    @keyframes pt-rise{to{transform:scaleY(1)}}
+    @keyframes pt-pin{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+    @media (prefers-reduced-motion:reduce){.pt-chip{transform:none;animation:none}.pt-pin{opacity:1;animation:none}}
+  </style>
+  <rect width="96" height="96" rx="22" fill="#161616"/>
+  <rect x=".75" y=".75" width="94.5" height="94.5" rx="21.25" fill="none" stroke="#2e2e2e" stroke-width="1.5"/>
+  <rect class="pt-chip" x="20" y="24" width="17" height="48" fill="#BB4C4E"/>
+  <rect class="pt-chip pt-c2" x="39.5" y="24" width="17" height="48" fill="#9FC38D"/>
+  <rect class="pt-chip pt-c3" x="59" y="24" width="17" height="48" fill="#948D82"/>
+  <circle class="pt-pin" cx="28.5" cy="38" r="4.6" fill="none" stroke="#fff" stroke-width="2.2"/>
+  <circle class="pt-pin pt-p2" cx="48" cy="58" r="4.6" fill="none" stroke="#fff" stroke-width="2.2"/>
+  <circle class="pt-pin pt-p3" cx="67.5" cy="46" r="4.6" fill="none" stroke="#fff" stroke-width="2.2"/>
+</svg>
