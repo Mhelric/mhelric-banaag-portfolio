@@ -70,14 +70,14 @@ export const PROJECTS: Project[] = [
     tagline: 'Color-story analyzer for artists',
     category: 'Image Processing • Offline-First PWA',
     summary:
-      'Drop in an illustration, painting or film still and read its color story: a palette clustered with weighted k-means++ in OKLab inside a Web Worker, value and warm/cool studies, and a harmony read on the painter\'s color wheel. Exports Procreate .swatches, Adobe .ase, GIMP/Krita .gpl, CSS and Tailwind, plus a share card. Installs, works offline, and never uploads the image.',
+      'Drop in an illustration, painting or film still and read its color story: a palette clustered with weighted k-means++ in OKLab inside a Web Worker, value and warm/cool studies, and a harmony read on the painter\'s color wheel with suggested colors, plus a color-blind check. Saves palettes to a library and exports Procreate .swatches, Adobe .ase, GIMP/Krita .gpl, CSS and Tailwind, plus a share card. Light and dark themes; installs, works offline, and never uploads the image.',
     techStack: ['TypeScript', 'React', 'Tailwind CSS', 'Web Workers', 'OKLab / k-means++', 'PWA (Workbox)', 'Vitest', 'Vite', 'Vercel'],
     status: 'shipped',
     featured: true,
     metrics: [
-      { value: '21–38 ms', label: 'palette time on a laptop CPU' },
-      { value: '92 KB', label: 'gzipped JS, works offline' },
-      { value: '85', label: 'unit tests: color math & file formats' },
+      { value: '28–33 ms', label: 'palette time on a laptop CPU' },
+      { value: '99 KB', label: 'gzipped JS, works offline' },
+      { value: '100', label: 'unit tests: color math & file formats' },
     ],
     liveUrl: 'https://palette-thief-tau.vercel.app/',
     repoUrl: 'https://github.com/Mhelric/palette-thief',
@@ -85,11 +85,11 @@ export const PROJECTS: Project[] = [
       problem:
         'Most palette pickers stop at five HEX codes. They cluster in RGB, so swatches don\'t match what the eye sees; they count the white backdrop behind character art as the main color; they hand back codes when painting apps want swatch files; and many upload the image, which rules out client work under NDA.',
       role:
-        'Solo, from plan to launch: scoped the milestones, designed the UI (Figma mockup, then a written design system), built the color engine, the three studio views, the binary and ZIP file writers, the offline PWA, and the CI and Vercel deployment.',
+        'Solo, from plan to launch: scoped the milestones, designed the UI (Figma mockup, then a written design system), built the color engine, the four studio views (including a color-blind simulation), the palette library, the binary and ZIP file writers, the offline PWA, and the CI and Vercel deployment.',
       challenges:
         'Keeping analysis fast and true at once: pixels are binned with exact per-bin means, then clustered with seeded, weighted k-means++ in OKLab, after a flat backdrop is detected and skipped. Harmony needed hues mapped from OKLCH onto the red-yellow-blue wheel painters learn on, then template fitting across every rotation. The Adobe .ase writer is a hand-written big-endian binary format.',
       outcome:
-        'Shipped an installable, offline PWA that finds a palette in 21–38 ms (median, 8 colors) on a Ryzen 5 laptop, loads 92 KB of gzipped JS, and scores 100 for Lighthouse accessibility, best practices and SEO (95+ mobile performance), with $0 hosting and no data leaving the device.',
+        'Shipped an installable, offline PWA that finds a palette in 28–33 ms (median, 8 colors) on a Ryzen 5 laptop, loads 99 KB of gzipped JS, and scores 100 for Lighthouse accessibility, best practices and SEO (95+ mobile performance), with $0 hosting and no data leaving the device.',
     },
   },
   {
