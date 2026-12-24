@@ -28,31 +28,33 @@ const TAG = {
 
 export const SKILL_GROUPS: SkillGroup[] = [
   {
-    title: 'Front-End',
+    title: 'Web & Front-End',
     subtitle: 'Primary Stack',
     description:
-      'Responsive, accessible interfaces in React and TypeScript, from layout systems to animation and offline-first PWAs.',
+      'Responsive, accessible interfaces in React and TypeScript—from layout systems and motion to Web Workers and offline-first PWAs.',
     skills: [
       { name: 'React', style: TAG.cyan },
       { name: 'TypeScript', style: TAG.blue },
       { name: 'Tailwind CSS', style: TAG.teal },
       { name: 'Preact', style: TAG.purple },
-      { name: 'HTML & CSS', style: TAG.orange },
       { name: 'JavaScript (ES6+)', style: TAG.amber },
+      { name: 'HTML & CSS', style: TAG.orange },
+      { name: 'Web Workers & PWAs', style: TAG.sky },
     ],
   },
   {
-    title: 'Full-Stack & Platform',
+    title: 'Back-End, APIs & Data',
     subtitle: 'Shipped in Production',
     description:
-      'Supabase/Postgres backends with Row-Level Security, realtime sync, native Android builds, and automated releases.',
+      'Supabase/PostgreSQL backends with Row-Level Security, REST & GraphQL integrations, OAuth2/PKCE, native Android builds, and offline sync.',
     skills: [
       { name: 'Supabase & PostgreSQL', style: TAG.emerald },
       { name: 'Row-Level Security', style: TAG.emerald },
+      { name: 'REST & GraphQL APIs', style: TAG.blue },
+      { name: 'OAuth2 / PKCE', style: TAG.indigo },
+      { name: 'Node.js & Python', style: TAG.amber },
       { name: 'Capacitor & Android', style: TAG.lime },
       { name: 'IndexedDB / Offline Sync', style: TAG.sky },
-      { name: 'GitHub Actions', style: TAG.zinc },
-      { name: 'Vite & Vercel', style: TAG.indigo },
     ],
   },
   {
@@ -69,14 +71,16 @@ export const SKILL_GROUPS: SkillGroup[] = [
     ],
   },
   {
-    title: 'How I Work',
-    subtitle: 'Workflow',
+    title: 'AI Workflows & Delivery',
+    subtitle: 'Workflow & CI/CD',
     description:
-      'I own the architecture, security model, and design, and use AI coding tools to move faster on scaffolding, debugging, and iteration.',
+      'I own the architecture, security model, and design, pairing LLM coding tools, prompt engineering, and CI/CD automation to ship reliably.',
     skills: [
-      { name: 'Git & GitHub', style: TAG.zinc },
-      { name: 'AI Coding Tools', style: TAG.violet },
-      { name: 'Rapid Prototyping', style: TAG.indigo },
+      { name: 'Prompt Engineering', style: TAG.violet },
+      { name: 'Claude Code & Gemini', style: TAG.violet },
+      { name: 'MCP Tool Workflows', style: TAG.purple },
+      { name: 'Git & GitHub Actions', style: TAG.zinc },
+      { name: 'Vite, Vitest & Vercel', style: TAG.indigo },
       { name: 'Client Communication', style: TAG.teal },
     ],
   },

@@ -3,8 +3,8 @@ import { useMagnetic } from '../hooks/usePointerFx'
 import { SketchUnderline } from './SketchUnderline'
 
 const HIGHLIGHTS = [
-  { label: 'Shipped', value: '5 live apps · 3 Android APKs' },
-  { label: 'Stack', value: 'React · TypeScript · Supabase' },
+  { label: 'Shipped', value: '6 live apps · 4 Android APKs' },
+  { label: 'Stack', value: 'React · TypeScript · Supabase · APIs' },
   { label: 'Art', value: 'TopDeck Studio · 5 years freelance' },
 ]
 
@@ -20,23 +20,24 @@ export function Hero() {
         {/* Left Column: Text & CTAs */}
         <div className="self-center pb-2 lg:col-span-7 lg:pb-8">
           <p className="text-xs font-medium tracking-wide text-accent sm:text-sm">
-            Front-End Developer &amp; Illustrator · Open to Developer Roles
+            Full-Stack Developer &amp; Illustrator · Open to Software Roles
           </p>
 
           <h1
             id="hero-heading"
             className="mt-2.5 text-[clamp(1.65rem,min(4.5vw,5.6svh),3.25rem)] font-bold leading-[1.08] tracking-tight text-text sm:mt-4"
           >
-            I design, draw, and <span className="relative inline-block text-accent">ship<SketchUnderline className="-bottom-[0.32em] h-[0.42em]" /></span> web apps people
+            I design, draw, and <span className="relative inline-block text-accent">ship<SketchUnderline className="-bottom-[0.32em] h-[0.42em]" /></span> software people
             enjoy using.
           </h1>
 
           <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-muted sm:mt-4 sm:text-[clamp(0.875rem,1.9svh,1.125rem)]">
             Hi, I&apos;m <strong className="font-semibold text-text">Mhelric Banaag</strong>, a
-            Computer Science graduate who builds{' '}
-            <span className="text-text">React &amp; TypeScript apps on Supabase</span>, from
-            zero-knowledge vaults to real-time multiplayer games. I&apos;m also a commercial
-            illustrator at TopDeck Studio, so the UI gets the same care as the code.
+            Computer Science graduate building{' '}
+            <span className="text-text">full-stack web &amp; Android apps with React, TypeScript &amp; Supabase</span>,
+            from zero-knowledge vaults and API integrations to real-time multiplayer games—using
+            AI-assisted workflows to move faster. I&apos;m also a commercial illustrator at TopDeck
+            Studio, so the UI gets the same care as the code.
           </p>
 
           <div className="mt-4 flex flex-wrap items-center gap-2.5 sm:mt-6 sm:gap-4">

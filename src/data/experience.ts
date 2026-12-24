@@ -58,7 +58,7 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
     role: 'BS in Computer Science',
     organization: 'Cavite State University – Cavite City Campus',
     location: 'Cavite City, Philippines',
-    period: 'Aug 2022 — Sep 2026',
+    period: 'Aug 2022 — Jul 2026',
     type: 'Education',
     highlights: [
       'Completed Bachelor of Science in Computer Science focusing on software engineering, relational databases, web application architecture, and algorithms.',

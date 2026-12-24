@@ -4,8 +4,8 @@ interface MobileHeroProps {
 }
 
 const HIGHLIGHTS = [
-  { label: 'Shipped', value: '5 Live Apps' },
-  { label: 'Stack', value: 'React · TS' },
+  { label: 'Shipped', value: '6 Live Apps' },
+  { label: 'Stack', value: 'TS · React · SQL' },
   { label: 'Art', value: 'TopDeck · 5y' },
 ]
 
@@ -24,7 +24,7 @@ export function MobileHero({ onExploreProjects }: MobileHeroProps) {
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
           </span>
-          <span>Developer &amp; Illustrator · Open to Roles</span>
+          <span>Software Dev &amp; Illustrator · Open to Roles</span>
         </span>
       </div>
 
@@ -64,15 +64,15 @@ export function MobileHero({ onExploreProjects }: MobileHeroProps) {
           id="mobile-hero-heading"
           className="text-[clamp(1.5rem,6.6vw,2rem)] font-bold leading-[1.15] tracking-tight text-text"
         >
-          I design, draw, and <span className="relative inline-block text-accent">ship<SketchUnderline className="-bottom-[0.32em] h-[0.42em]" /></span> web apps
+          I design, draw, and <span className="relative inline-block text-accent">ship<SketchUnderline className="-bottom-[0.32em] h-[0.42em]" /></span> software
           people enjoy using.
         </h1>
 
         <p className="mt-3 text-sm leading-relaxed text-muted [@media(max-height:700px)]:mt-2 [@media(max-height:700px)]:text-[13px]">
           Hi, I&apos;m <strong className="font-semibold text-text">Mhelric Banaag</strong>, a
           CS graduate building{' '}
-          <span className="text-text">React &amp; TypeScript apps on Supabase</span>, and a
-          commercial illustrator at TopDeck Studio.
+          <span className="text-text">full-stack React, TypeScript &amp; Supabase apps</span> with
+          APIs &amp; AI-assisted workflows—and a commercial illustrator at TopDeck Studio.
         </p>
 
         {/* Primary Action Buttons */}

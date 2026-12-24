@@ -23,7 +23,7 @@ export function Skills() {
             Technical &amp; Creative Stack
           </h2>
           <p className="mt-1 max-w-2xl text-sm leading-snug text-muted">
-            React and TypeScript on the front, Supabase and Capacitor underneath, and five years of commercial illustration informing every pixel.
+            React and TypeScript up front, Supabase, PostgreSQL, APIs and Capacitor underneath, AI-assisted workflows for speed, and five years of commercial illustration informing every pixel.
           </p>
         </div>
       </Reveal>
