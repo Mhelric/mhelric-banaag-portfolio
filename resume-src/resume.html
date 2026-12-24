@@ -4,40 +4,41 @@
 <meta charset="utf-8">
 <title>Mhelric B. Banaag — Resume</title>
 <style>
-  @page { size: Letter; margin: 0.35in 0.55in; }
+  @page { size: Letter; margin: 0.32in 0.48in; }
   * { box-sizing: border-box; }
-  body { font-family: Arial, Helvetica, sans-serif; color: #1f2937; font-size: 9.4pt; line-height: 1.28; margin: 0; }
+  body { font-family: Arial, Helvetica, sans-serif; color: #1f2937; font-size: 8.75pt; line-height: 1.22; margin: 0; }
   a { color: #1f2937; text-decoration: none; }
-  h1 { text-align: center; font-size: 22pt; margin: 0; letter-spacing: 1px; color: #111827; }
-  .title { text-align: center; font-weight: bold; font-size: 11pt; margin: 2px 0 3px; }
-  .contact { text-align: center; color: #374151; font-size: 9.5pt; }
-  h2 { font-size: 11pt; letter-spacing: 1px; margin: 9px 0 4px; padding-bottom: 2px; border-bottom: 1px solid #111827; color: #111827; }
+  h1 { text-align: center; font-size: 20pt; margin: 0; letter-spacing: 0.85px; color: #111827; }
+  .title { text-align: center; font-weight: bold; font-size: 10.2pt; margin: 1.5px 0 2px; }
+  .contact { text-align: center; color: #374151; font-size: 8.8pt; }
+  h2 { font-size: 10.1pt; letter-spacing: 0.85px; margin: 7.5px 0 2.5px; padding-bottom: 1.5px; border-bottom: 1px solid #111827; color: #111827; }
   p { margin: 0; }
   .row { display: flex; justify-content: space-between; gap: 12px; }
-  .item { margin-top: 5px; }
+  .item { margin-top: 4px; }
   .head { font-weight: bold; color: #111827; }
   .right { font-weight: bold; white-space: nowrap; }
   .sub { font-style: italic; color: #374151; }
-  ul { margin: 2px 0 0; padding-left: 17px; }
-  li { margin: 0; }
-  .skills p { margin: 2px 0; }
+  ul { margin: 1.5px 0 0; padding-left: 16px; }
+  li { margin: 0.5px 0; }
+  .skills p { margin: 1.5px 0; }
+  .more { margin-top: 4px; font-size: 8.4pt; color: #374151; }
 </style>
 </head>
 <body>
 <h1>MHELRIC B. BANAAG</h1>
-<div class="title">Front-End Developer</div>
+<div class="title">Full-Stack Software Developer</div>
 <div class="contact">Cavite, Philippines | +63 945 512 1351 | <a href="mailto:mhelricbanaag102703@gmail.com">mhelricbanaag102703@gmail.com</a></div>
 <div class="contact"><a href="https://mhelric.vercel.app">mhelric.vercel.app</a> | <a href="https://github.com/Mhelric">github.com/Mhelric</a> | <a href="https://linkedin.com/in/mhelric-banaag-7797622b0">linkedin.com/in/mhelric-banaag-7797622b0</a></div>
 
 <h2>SUMMARY</h2>
-<p>Front-end developer and 2026 Computer Science graduate who builds and ships production web and Android apps with React, TypeScript and Supabase. Experienced in secure data design (PostgreSQL Row-Level Security, client-side encryption), offline-first sync and CI-driven releases. Excellence Award recipient as a backend intern, with 4+ years of client work as a commercial illustrator that carries into polished, accessible UI.</p>
+<p>Full-stack software developer and 2026 Computer Science graduate who designs, builds, and ships production web and Android apps using TypeScript, React, Supabase, and PostgreSQL. Strong foundation in REST/GraphQL API integration, secure data design (Row-Level Security, client-side encryption), offline-first sync, unit testing, and CI/CD automation. Uses modern LLM and AI-assisted development workflows (Claude Code, Gemini, prompt engineering, MCP tooling) to prototype, debug, and ship faster. Excellence Award recipient as a backend intern, with 4+ years of international client work as a commercial illustrator.</p>
 
 <h2>EXPERIENCE</h2>
 <div class="item">
   <div class="row"><span class="head">Back End Developer Intern, Incub8 Space</span><span class="right">Jul 2025 – Aug 2025</span></div>
   <div class="row sub"><span>Internship</span><span>Kawit, Cavite (Hybrid)</span></div>
   <ul>
-    <li>Built backend services, relational database schemas and authentication flows with Supabase and PostgreSQL.</li>
+    <li>Built backend services, relational database schemas, REST API endpoints, and authentication flows with Supabase and PostgreSQL.</li>
     <li>Integrated backend data layers with front-end web interfaces in a hybrid engineering team.</li>
     <li>Received the Excellence Award for outstanding technical performance, leadership and dedication.</li>
   </ul>
@@ -82,21 +83,30 @@
   </ul>
 </div>
 <div class="item">
-  <div class="row"><span class="head">MiruSync | React, TypeScript, GraphQL, GitHub Actions</span><a class="right" href="https://mirusync.vercel.app">mirusync.vercel.app</a></div>
+  <div class="row"><span class="head">MiruSync | React, TypeScript, GraphQL, REST, GitHub Actions</span><a class="right" href="https://mirusync.vercel.app">mirusync.vercel.app</a></div>
   <ul>
-    <li>Unified the MyAnimeList REST (OAuth2 PKCE) and AniList GraphQL APIs behind a single provider interface.</li>
-    <li>Built offline-first sync with Dexie and Supabase Realtime for cross-device settings.</li>
-    <li>Automated signed Android releases with GitHub Actions: 31 releases and 75 downloads.</li>
+    <li>Unified the MyAnimeList REST (OAuth2 PKCE) and AniList GraphQL APIs behind a single typed provider adapter interface.</li>
+    <li>Built offline-first sync with Dexie (IndexedDB) and Supabase Realtime for cross-device settings and live notifications.</li>
+    <li>Automated signed Android releases with GitHub Actions: 31 CI releases and 75 APK downloads.</li>
   </ul>
 </div>
+<div class="item">
+  <div class="row"><span class="head">Palette Thief | TypeScript, React, Web Workers, OKLab, Vitest</span><a class="right" href="https://palette-thief-tau.vercel.app">palette-thief-tau.vercel.app</a></div>
+  <ul>
+    <li>Built an offline-first color-analysis PWA using weighted k-means++ clustering in OKLab inside a Web Worker (28–33 ms median, 99 KB gzipped JS).</li>
+    <li>Wrote binary and ZIP swatch exporters (.ase, .swatches, .gpl, CSS/Tailwind) and color-blind checks; covered with 100 unit tests.</li>
+  </ul>
+</div>
+<p class="more"><b>Also shipped:</b> <b>Pokédex Lens</b> (<a href="https://pokedexapp-v1.vercel.app">pokedexapp-v1.vercel.app</a>) — PWA &amp; Android APK bridging PokéAPI REST with SerpAPI Google Lens visual recognition; <b>Lovey Game</b> (<a href="https://lovey-game.vercel.app">lovey-game.vercel.app</a>) — 6-game real-time multiplayer arcade (&lt;45 KB gzipped JS, Supabase Realtime, 24 CI Android releases).</p>
 
 <h2>SKILLS</h2>
 <div class="skills">
-  <p><b>Languages:</b> TypeScript, JavaScript (ES6+), HTML, CSS, SQL</p>
-  <p><b>Front-End:</b> React, Preact, Tailwind CSS, Framer Motion, TanStack Query, PWAs, responsive and accessible UI</p>
-  <p><b>Back-End &amp; Data:</b> Supabase, PostgreSQL, Row-Level Security, REST, GraphQL, OAuth2/PKCE, IndexedDB</p>
-  <p><b>Tools:</b> Git, GitHub Actions, Vite, Vitest, Vercel, Capacitor (Android)</p>
-  <p><b>Design &amp; Illustration:</b> Commissioned character and concept art, client briefs and revisions, color and composition</p>
+  <p><b>Languages:</b> TypeScript, JavaScript (ES6+), SQL, HTML, CSS, Python</p>
+  <p><b>Web &amp; Front-End:</b> React, Preact, Tailwind CSS, Framer Motion, TanStack Query, Web Workers, PWAs, responsive &amp; accessible UI</p>
+  <p><b>Back-End, APIs &amp; Data:</b> Node.js, Supabase, PostgreSQL (Row-Level Security, migrations), REST &amp; GraphQL APIs, OAuth2/PKCE, IndexedDB (Dexie)</p>
+  <p><b>AI &amp; Automation Workflows:</b> Prompt engineering, LLM &amp; agentic coding workflows (Claude Code, Gemini), MCP tool workflows, visual-search API integration (SerpAPI/Lens), GitHub Actions CI/CD</p>
+  <p><b>Tools &amp; Testing:</b> Git, GitHub, Vite, Vitest (unit testing), ESLint, Vercel, Capacitor (Android)</p>
+  <p><b>Design &amp; Illustration:</b> Commercial character and concept art, client briefs &amp; revisions, UI visual hierarchy, color &amp; composition</p>
 </div>
 
 <h2>EDUCATION</h2>

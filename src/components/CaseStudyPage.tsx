@@ -4,7 +4,7 @@ import { caseStudyPath, handleLinkClick } from '../hooks/useRoute'
 import { BrandLogo } from './BrandLogo'
 import { ProjectMetrics } from './ProjectMetrics'
 
-const SITE_TITLE = 'Mhelric Banaag — Front-End Developer & Artist'
+const SITE_TITLE = 'Mhelric Banaag — Software Developer & Artist'
 
 function setMetaDescription(content: string) {
   const tag = document.querySelector<HTMLMetaElement>('meta[name="description"]')

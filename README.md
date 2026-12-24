@@ -1,8 +1,8 @@
-# Mhelric Banaag — Web Developer & Digital Artist Portfolio
+# Mhelric Banaag — Software Developer & Digital Artist Portfolio
 
 **Live Site:** [mhelric.vercel.app](https://mhelric.vercel.app/)
 
-Personal web developer and commercial illustration portfolio built with **React**, **TypeScript**, **Vite**, and **Tailwind CSS v4**. Designed around a minimalist dark grid canvas (`#0a0a0b`) with animated `48px` grid light beams, scroll-reveal transitions, and Electric Blue (`#4f8cff`) accents.
+Personal software developer (full-stack web, Android & AI-assisted workflows) and commercial illustration portfolio built with **React**, **TypeScript**, **Vite**, and **Tailwind CSS v4**. Designed around a minimalist dark grid canvas (`#0a0a0b`) with animated `48px` grid light beams, scroll-reveal transitions, and Electric Blue (`#4f8cff`) accents.
 
 ## Key Features
 

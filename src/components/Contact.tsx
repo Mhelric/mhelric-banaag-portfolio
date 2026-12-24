@@ -192,7 +192,7 @@ export function Contact() {
             <p className="mt-2 max-w-xl text-xs leading-relaxed text-muted sm:text-sm">
               Open to{' '}
               <strong className="font-semibold text-text">
-                Front-End, Full-Stack &amp; UI Developer
+                Software, Full-Stack, Front-End &amp; Junior AI
               </strong>{' '}
               roles—plus select web and illustration commissions.
             </p>
